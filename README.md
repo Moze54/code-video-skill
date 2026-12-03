@@ -11,14 +11,14 @@
 [![Video](https://img.shields.io/badge/output-1080P%2F4K%20H.264-red)]()
 [![No Video Model](https://img.shields.io/badge/video%20model-%E2%9D%8E%20%E7%BA%AF%E4%BB%A3%E7%A0%81-brightgreen)]()
 
-**📹 成片效果（本仓库 `examples/` 内可直接播放）**
+**📹 成片效果（视频文件与图片一样直接放在本仓库 `examples/` 里，点击封面 → GitHub 内建播放器直接观看）**
 
-[![功能介绍片](docs/images/cover_intro.png)](examples/demo_skill_intro.mp4)
-[![咖啡因科普片](docs/images/cover_demo1.png)](examples/demo_coffee_myth.mp4)
+[![功能介绍片](docs/images/cover_intro.png)](https://github.com/Moze54/code-video-skill/blob/main/examples/demo_skill_intro.mp4)
+[![咖啡因科普片](docs/images/cover_demo1.png)](https://github.com/Moze54/code-video-skill/blob/main/examples/demo_coffee_myth.mp4)
 
 *左：Skill 功能介绍片（75s，本片即由本 Skill 全流程自动制作） · 右：爆笑科普样片（咖啡因「高利贷」理论）*
 
-🌐 **在线播放**：<https://works-on-my-machine-t51q.zai.site>
+> 💡 若点击未跳转，也可手动打开 `examples/demo_skill_intro.mp4` 文件页，GitHub 会提供内建播放器；clone 到本地后可直接双击播放。
 
 </div>
 
@@ -77,24 +77,44 @@ flowchart LR
 | ✅ | **四维质检** | 音画对齐(<80ms)/素材完整性/编码兼容/动画合理性，自动出接触表+动画连拍+平台遮挡安全区模拟图，**AI 导演亲眼审片** |
 | ⚡ | **速度与省 Token** | 多幕并行渲染(`--jobs`)、草稿模式(`--draft`)、局部重渲(`--only`)、轻量审片(`--light`)、渐进式手册加载 |
 
-## 🚀 快速开始
+## 🚀 安装
 
-### 1. 安装 Skill
+### 方式一：对话式安装（推荐 — 复制下面整段，直接发给你的 AI 助手即可）
 
-```bash
-# 克隆后，把技能目录复制到 Agent 的技能发现路径
-git clone https://github.com/Moze54/code-video-skill.git
-mkdir -p ~/.agents/skills
-cp -r code-video-skill/code-video-studio ~/.agents/skills/
+```text
+请帮我安装一个名为 code-video-studio 的视频制作技能，步骤：
+
+1. 克隆仓库（浅克隆即可）：
+   git clone --depth 1 https://github.com/Moze54/code-video-skill.git
+
+2. 把其中的 code-video-studio/ 目录完整复制到我的用户级技能目录：
+   ~/.agents/skills/code-video-studio
+   （目录不存在就创建；Windows 同理，即 C:\Users\<我>\.agents\skills\code-video-studio）
+
+3. 安装完成后运行环境预检：
+   python ~/.agents/skills/code-video-studio/scripts/preflight.py
+   并按预检建议帮我补齐依赖（playwright、imageio-ffmpeg、pillow、edge-tts 等，
+   含 playwright install chromium）。
+
+4. 最后告诉我：装好了没有、当前环境可用的渲染引擎与语音引擎分别是什么。
 ```
 
-### 2. 环境预检
+> 💡 ZCode / Claude Code 等 Agent 会在下一轮自动发现新技能；之后你只需说
+> *"帮我用代码做一个 XXX 视频"* 即可触发。也可把上面第 3 步换成
+> *"先不要装依赖，把预检报告给我看"*，由你决定装什么。
+
+### 方式二：手动安装（三条命令）
 
 ```bash
+git clone --depth 1 https://github.com/Moze54/code-video-skill.git
+mkdir -p ~/.agents/skills && cp -r code-video-skill/code-video-studio ~/.agents/skills/
 python ~/.agents/skills/code-video-studio/scripts/preflight.py
 ```
-按提示补齐：`pip install playwright imageio-ffmpeg pillow edge-tts` + `playwright install chromium`
-（推荐配置一个语音 Key 解锁真人级配音，如 `SILICONFLOW_API_KEY`，注册即送免费额度）
+
+### 可选：解锁真人级配音
+
+默认兜底配音即可出片；若想要百万粉 UP 主级的人声，注册任一免费额度服务并把 Key 设为环境变量即可（如
+`SILICONFLOW_API_KEY` / `MINIMAX_API_KEY` / `DASHSCOPE_API_KEY`）。**不要把 Key 写进任何文件**，对话式安装时也不需要提供给 AI。
 
 ### 3. 一句话开工
 
