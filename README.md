@@ -11,20 +11,13 @@
 [![Video](https://img.shields.io/badge/output-1080P%2F4K%20H.264-red)]()
 [![No Video Model](https://img.shields.io/badge/video%20model-%E2%9D%8E%20%E7%BA%AF%E4%BB%A3%E7%A0%81-brightgreen)]()
 
-**📹 成片效果（视频文件随本仓库 Release 分发，下方播放器可直接观看）**
-
-<video src="https://github.com/Moze54/code-video-skill/releases/download/v1.0-demo/demo_skill_intro.mp4" controls muted playsinline width="100%"></video>
-
-*功能介绍片（75s）— 本片即由本 Skill 全流程自动制作*
-
-<video src="https://github.com/Moze54/code-video-skill/releases/download/v1.0-demo/demo_coffee_myth.mp4" controls muted playsinline width="100%"></video>
-
-*爆笑科普样片 — 咖啡因「高利贷」理论（手账漫画风 + 表情包踩词）*
+**📹 成片效果（两支示例成片均由本 Skill 全流程自动制作，点击封面即跳转 GitHub 文件页播放）**
 
 [![功能介绍片封面](docs/images/cover_intro.png)](https://github.com/Moze54/code-video-skill/releases/download/v1.0-demo/demo_skill_intro.mp4)
 [![咖啡因科普片封面](docs/images/cover_demo1.png)](https://github.com/Moze54/code-video-skill/releases/download/v1.0-demo/demo_coffee_myth.mp4)
 
-<sub>↑ 封面大图版（点击直接播放/下载）。若你的查看环境不支持内联播放，clone 到本地后双击 mp4 即可观看。</sub>
+▶ [功能介绍片（75s）— 本片即由本 Skill 全流程自动制作](https://github.com/Moze54/code-video-skill/releases/download/v1.0-demo/demo_skill_intro.mp4)
+▶ [爆笑科普样片 — 咖啡因「高利贷」理论（手账漫画风 + 表情包踩词）](https://github.com/Moze54/code-video-skill/releases/download/v1.0-demo/demo_coffee_myth.mp4)
 
 </div>
 
