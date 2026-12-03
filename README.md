@@ -13,9 +13,13 @@
 
 **📹 成片效果（点击下方播放器直接观看，两支成片均由本 Skill 全流程自动制作）**
 
-![功能介绍片（75s）— 本片即由本 Skill 全流程自动制作](https://github.com/user-attachments/assets/3186f4dc-f4d2-4965-b254-f1d4cb082951)
+https://github.com/user-attachments/assets/3186f4dc-f4d2-4965-b254-f1d4cb082951
 
-![爆笑科普样片 — 咖啡因「高利贷」理论](https://github.com/user-attachments/assets/6f7c8b2f-2f70-4443-8047-909fd4ffb52d)
+*功能介绍片（75s）— 本片即由本 Skill 全流程自动制作*
+
+https://github.com/user-attachments/assets/6f7c8b2f-2f70-4443-8047-909fd4ffb52d
+
+*爆笑科普样片 — 咖啡因「高利贷」理论（手账漫画风 + 表情包踩词）*
 
 [![功能介绍片封面](docs/images/cover_intro.png)](https://github.com/Moze54/code-video-skill/releases/download/v1.0-demo/demo_skill_intro.mp4)
 [![咖啡因科普片封面](docs/images/cover_demo1.png)](https://github.com/Moze54/code-video-skill/releases/download/v1.0-demo/demo_coffee_myth.mp4)
