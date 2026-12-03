@@ -1,0 +1,13 @@
+# 统一换行符：源码/文本一律 LF，避免跨平台协作出现 CRLF 混淆
+* text=auto eol=lf
+
+# 二进制文件不做换行处理
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.mp3 binary
+*.wav binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
