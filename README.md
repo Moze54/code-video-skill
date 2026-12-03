@@ -11,13 +11,14 @@
 [![Video](https://img.shields.io/badge/output-1080P%2F4K%20H.264-red)]()
 [![No Video Model](https://img.shields.io/badge/video%20model-%E2%9D%8E%20%E7%BA%AF%E4%BB%A3%E7%A0%81-brightgreen)]()
 
-**📹 成片效果（两支示例成片均由本 Skill 全流程自动制作，点击封面即跳转 GitHub 文件页播放）**
+**📹 成片效果（视频与图片一样直接放在仓库里，下方播放器可直接观看）**
+
+![功能介绍片（75s）— 本片即由本 Skill 全流程自动制作](examples/demo_skill_intro.mp4)
+
+![爆笑科普样片 — 咖啡因「高利贷」理论（手账漫画风 + 表情包踩词）](examples/demo_coffee_myth.mp4)
 
 [![功能介绍片封面](docs/images/cover_intro.png)](https://github.com/Moze54/code-video-skill/releases/download/v1.0-demo/demo_skill_intro.mp4)
 [![咖啡因科普片封面](docs/images/cover_demo1.png)](https://github.com/Moze54/code-video-skill/releases/download/v1.0-demo/demo_coffee_myth.mp4)
-
-▶ [功能介绍片（75s）— 本片即由本 Skill 全流程自动制作](https://github.com/Moze54/code-video-skill/releases/download/v1.0-demo/demo_skill_intro.mp4)
-▶ [爆笑科普样片 — 咖啡因「高利贷」理论（手账漫画风 + 表情包踩词）](https://github.com/Moze54/code-video-skill/releases/download/v1.0-demo/demo_coffee_myth.mp4)
 
 </div>
 
