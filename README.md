@@ -13,11 +13,11 @@
 
 **📹 成片效果（视频文件随本仓库 Release 分发，下方播放器可直接观看）**
 
-https://github.com/Moze54/code-video-skill/releases/download/v1.0-demo/demo_skill_intro.mp4
+<video src="https://github.com/Moze54/code-video-skill/releases/download/v1.0-demo/demo_skill_intro.mp4" controls muted playsinline width="100%"></video>
 
 *功能介绍片（75s）— 本片即由本 Skill 全流程自动制作*
 
-https://github.com/Moze54/code-video-skill/releases/download/v1.0-demo/demo_coffee_myth.mp4
+<video src="https://github.com/Moze54/code-video-skill/releases/download/v1.0-demo/demo_coffee_myth.mp4" controls muted playsinline width="100%"></video>
 
 *爆笑科普样片 — 咖啡因「高利贷」理论（手账漫画风 + 表情包踩词）*
 
