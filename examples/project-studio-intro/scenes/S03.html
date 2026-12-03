@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1920px; height: 1080px; overflow: hidden; }
+    #wrap {
+      position: relative; width: 1920px; height: 1080px; background: #FAF9F5; color: #111;
+      font-family: "Noto Sans SC", "Helvetica Neue", sans-serif;
+    }
+    .topline { position: absolute; top: 0; left: 0; right: 0; height: 10px; background: #D62828; }
+    h1 { position: absolute; left: 110px; top: 92px; font-size: 72px; font-weight: 900; letter-spacing: -0.02em; }
+    h1 .n { color: #D62828; }
+    .meta { position: absolute; right: 110px; top: 118px; font-family: Consolas, monospace; font-size: 22px; color: #616161; }
+    #rail { position: absolute; left: 110px; right: 110px; top: 250px; height: 4px; background: #D8D5CE; }
+    #rail-fill { height: 100%; width: 0%; background: #111; }
+    #grid {
+      position: absolute; left: 110px; right: 110px; top: 300px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px;
+    }
+    .stage-card {
+      background: #FFFFFF; border: 2px solid #111; padding: 26px 24px 22px;
+      opacity: 0; transform: translateY(36px);
+    }
+    .stage-card .no { font-family: Consolas, monospace; font-size: 20px; font-weight: 800; color: #FFF; background: #111; display: inline-block; padding: 3px 10px; margin-bottom: 14px; }
+    .stage-card .name { font-size: 40px; font-weight: 900; margin-bottom: 10px; }
+    .stage-card .desc { font-size: 20px; color: #616161; line-height: 1.5; }
+    .stage-card.hot .no { background: #D62828; }
+    #pass {
+      position: absolute; right: 150px; top: 700px; border: 6px solid #D62828; color: #D62828;
+      background: rgba(255,255,255,0.94); padding: 12px 26px; font-size: 40px; font-weight: 900;
+      transform: rotate(9deg) scale(2); opacity: 0; letter-spacing: 0.1em;
+    }
+    #subtitle-layer { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; z-index: 60; }
+    #subtitle-pill { display: none; background: rgba(20,19,17,0.88); color: #FAF7F0; padding: 13px 34px; border-radius: 8px; font-size: 42px; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <div id="wrap">
+    <div class="topline"></div>
+    <h1><span class="n">08</span> 个阶段，一条流水线</h1>
+    <div class="meta">PIPELINE · FULL AUTO</div>
+    <div id="rail"><div id="rail-fill"></div></div>
+    <div id="grid"></div>
+    <div id="pass">自动把关 ✓</div>
+    <div id="subtitle-layer"><div id="subtitle-pill"></div></div>
+  </div>
+  <script src="./stage_runtime.js"></script>
+  <script>window.CVS_SUB_KEYWORDS = ["八阶段", "自动把关"]; window.CVS_SUB_HL = "#FFD43B";</script>
+  <script src="./captions.js"></script>
+  <script>
+    window.VIDEO_FPS = 30;
+    window.DURATION = CVS.getQueryNumber('dur', 10.0);
+    const stages = [
+      ["01", "选题策划", "趋势雷达·独立观点", false],
+      ["02", "编剧脚本", "逻辑链·情绪弧线", false],
+      ["03", "素材猎取", "国内源·自有素材", false],
+      ["04", "真人配音", "语音大模型·测时", true],
+      ["05", "动画渲染", "GSAP·Rough·Matter", true],
+      ["06", "专业混音", "闪避·静音·J-Cut", false],
+      ["07", "四维质检", "音画·素材·审片", true],
+      ["08", "成片交付", "1080P·封面·发布", false],
+    ];
+    const grid = document.getElementById('grid');
+    const cards = stages.map(([no, name, desc, hot]) => {
+      const d = document.createElement('div');
+      d.className = 'stage-card' + (hot ? ' hot' : '');
+      d.innerHTML = `<span class="no">${no}</span><div class="name">${name}</div><div class="desc">${desc}</div>`;
+      grid.appendChild(d);
+      return d;
+    });
+
+    const wrap = document.getElementById('wrap');
+    window.renderFrame = async function (t) {
+      CVS.transition(wrap, 'wipe-left', CVS.progress(t, 0, 0.3));
+      document.body.style.opacity = (1 - CVS.ease.inCubic(CVS.progress(t, window.DURATION - 0.38, 0.38))).toFixed(3);
+            cards.forEach((c, i) => {
+        const p = CVS.spring(t - (0.5 + i * 0.42), { stiffness: 190, damping: 17 });
+        c.style.opacity = CVS.clamp(p * 1.7, 0, 1).toFixed(3);
+        c.style.transform = `translateY(${((1 - p) * 36).toFixed(1)}px)`;
+      });
+      document.getElementById('rail-fill').style.width =
+        (CVS.ease.outQuint(CVS.progress(t, 0.3, 7.2)) * 100).toFixed(1) + '%';
+      const pSt = CVS.spring(t - 8.0, { stiffness: 270, damping: 14 });
+      const st = document.getElementById('pass');
+      st.style.opacity = CVS.clamp(pSt * 2, 0, 1).toFixed(3);
+      st.style.transform = `rotate(9deg) scale(${CVS.lerp(2.0, 1, pSt).toFixed(3)})`;
+      if (window.CVSSubs) CVSSubs.update(t);
+    };
+    document.fonts.ready.then(async () => { await window.renderFrame(0); window.__ready = true; })
+      .catch((e) => { window.__bootError = String(e); });
+  </script>
+</body>
+</html>

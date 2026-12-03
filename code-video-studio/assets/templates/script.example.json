@@ -1,0 +1,208 @@
+{
+  "project": "coffee-debt-myth",
+  "title": "你以为喝咖啡是在充电？其实是在借高利贷",
+  "style_primary": "editorial-essay",
+  "persona": "cafe-thinker",
+  "target_duration_sec": 60,
+  "video_config": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "voice_config": {
+    "provider": "auto",
+    "voice_id": ""
+  },
+  "pronunciation_hints": {},
+  "shots": [
+    {
+      "id": "S01",
+      "section": "00 片头钩子",
+      "role": "hook",
+      "logic_link": "hook",
+      "emphasis_level": "key_point",
+      "energy": 9,
+      "title": "反常识暴击开场",
+      "scene_file": "scenes/S01.html",
+      "transition_in": "zoom-punch",
+      "narration": "每天早上灌下一杯冰美式，你是不是觉得自己满血复活了？醒醒吧，咖啡从没给你充过一度电！",
+      "delivery": {
+        "emotion": "sarcastic",
+        "speed_ratio": 1.06,
+        "pause_before_ms": 100,
+        "pause_after_ms": 380
+      },
+      "visual": {
+        "layout": "editorial-split-4-6",
+        "headline": "咖啡从没给你充过一度电",
+        "highlight_words": ["冰美式", "一度电"],
+        "emphasis_visual": "荧光笔划亮 + 数字骤降归零 + 镜头震动",
+        "visual_beats": [
+          "0.0s 冰美式实拍图推镜 + 能量条涨到98%",
+          "2.8s 反转瞬间能量条归零 + 震惊猫猫弹出"
+        ],
+        "asset_ids": ["photo_iced_coffee"],
+        "meme_triggers": [
+          {
+            "asset_id": "meme_cat_shock",
+            "trigger_word": "醒醒吧",
+            "position": "bottom-right",
+            "motion": "spring-pop-shake",
+            "duration_sec": 1.6
+          }
+        ]
+      },
+      "sfx": [
+        { "name": "pop", "trigger_word": "醒醒吧", "volume_db": -13 },
+        { "name": "ding", "trigger_word": "一度电", "volume_db": -12 }
+      ]
+    },
+    {
+      "id": "S02",
+      "section": "00 微片头",
+      "role": "title_bumper",
+      "logic_link": "therefore",
+      "emphasis_level": "normal",
+      "energy": 7,
+      "title": "1.6 秒杂志封面微片头",
+      "scene_file": "scenes/S02_bumper.html",
+      "transition_in": "paper-slide",
+      "narration": "",
+      "silent_duration_ms": 1600,
+      "visual": {
+        "layout": "magazine-cover-bumper",
+        "headline": "咖啡高利贷真相",
+        "animation_lib": "gsap"
+      },
+      "sfx": [
+        { "name": "whoosh", "offset_sec": 0.0, "volume_db": -14 }
+      ]
+    },
+    {
+      "id": "S03",
+      "section": "01 底层机制",
+      "role": "setup",
+      "logic_link": "but",
+      "emphasis_level": "normal",
+      "energy": 6,
+      "title": "大脑的疲劳信号：腺苷",
+      "scene_file": "scenes/S03.html",
+      "transition_in": "wipe-left",
+      "narration": "你大脑每清醒一小时，就会攒下一堆叫腺苷的疲劳信号。它就像仪表盘的报警灯，专门提醒你该睡觉了。",
+      "delivery": {
+        "emotion": "neutral",
+        "speed_ratio": 1.0,
+        "pause_before_ms": 140,
+        "pause_after_ms": 240
+      },
+      "visual": {
+        "layout": "whiteboard-mechanism",
+        "animation_lib": "rough",
+        "headline": "腺苷 = 大脑的疲劳报警灯",
+        "highlight_words": ["腺苷", "报警灯"],
+        "visual_beats": [
+          "0.5s Rough.js 手绘时间轴推进",
+          "3.2s 红色报警灯逐个亮起"
+        ]
+      },
+      "sfx": [
+        { "name": "whoosh", "offset_sec": 0.0, "volume_db": -15 }
+      ]
+    },
+    {
+      "id": "S04",
+      "section": "01 底层机制",
+      "role": "act",
+      "logic_link": "but",
+      "emphasis_level": "key_point",
+      "energy": 8,
+      "title": "咖啡因的缺德操作：给报警器贴黑胶带",
+      "scene_file": "scenes/S04.html",
+      "transition_in": "wipe-up",
+      "narration": "而咖啡因干的事特别缺德——它长得跟腺苷几乎一模一样，直接霸占了接收器，相当于把报警灯贴上了黑胶带！",
+      "delivery": {
+        "emotion": "excited",
+        "speed_ratio": 1.05,
+        "pause_before_ms": 140,
+        "pause_after_ms": 360
+      },
+      "visual": {
+        "layout": "diagram-explainer",
+        "animation_lib": "gsap",
+        "headline": "给疲劳报警器贴上黑胶带",
+        "highlight_words": ["特别缺德", "黑胶带"],
+        "emphasis_visual": "DrawSVG 手绘黑胶带贴上红灯 + 镜头推近 1.08x",
+        "visual_beats": [
+          "0.6s 咖啡因分子滑入抢占受体",
+          "4.5s 一条粗黑胶带啪地贴死报警灯"
+        ]
+      },
+      "sfx": [
+        { "name": "pop", "trigger_word": "黑胶带", "volume_db": -12 }
+      ]
+    },
+    {
+      "id": "S05",
+      "section": "02 终极反噬",
+      "role": "climax",
+      "logic_link": "therefore",
+      "emphasis_level": "climax",
+      "energy": 10,
+      "title": "全片高潮：5.7 小时后的高利贷反噬",
+      "scene_file": "scenes/S05_climax.html",
+      "transition_in": "flash-cut",
+      "narration": "最狠的来了！那些被挡在门外的疲劳并没有消失，等五个小时药效一过，积攒的困意连本带利一起砸下来，瞬间把你干废！",
+      "delivery": {
+        "emotion": "surprised",
+        "speed_ratio": 1.04,
+        "pause_before_ms": 420,
+        "pause_after_ms": 420
+      },
+      "visual": {
+        "layout": "climax-physics-crash",
+        "animation_lib": "matter",
+        "headline": "困意连本带利一起砸下来",
+        "highlight_words": ["最狠的来了", "连本带利", "干废"],
+        "emphasis_visual": "0.42s 蓄力留白 + Matter.js 困意砖块暴雨砸落 + 宽银幕黑边",
+        "visual_beats": [
+          "0.0s 蓄力留白 + 5.7h 倒计时归零",
+          "2.8s Matter.js 大量困意/哈欠卡片从天砸落堆满屏幕",
+          "5.8s 柴犬彻底裂开表情包特写"
+        ]
+      },
+      "sfx": [
+        { "name": "whoosh", "offset_sec": 0.0, "volume_db": -13 },
+        { "name": "ding", "trigger_word": "干废", "volume_db": -11 }
+      ]
+    },
+    {
+      "id": "S06",
+      "section": "03 片尾升华",
+      "role": "outro",
+      "logic_link": "callback",
+      "emphasis_level": "punchline",
+      "energy": 8,
+      "title": "首尾呼应 + 金句收尾卡",
+      "scene_file": "scenes/S06_outro.html",
+      "transition_in": "film-dissolve",
+      "narration": "所以记住啦：咖啡借来的清醒，早晚都要拿睡眠还。下回下午三点后再点冰美式，先问问今晚的自己答不答应！",
+      "delivery": {
+        "emotion": "happy",
+        "speed_ratio": 0.96,
+        "pause_before_ms": 180,
+        "pause_after_ms": 750
+      },
+      "visual": {
+        "layout": "closing-takeaway-card",
+        "animation_lib": "gsap",
+        "headline": "借来的清醒，早晚拿睡眠还",
+        "highlight_words": ["借来的清醒", "下午三点"],
+        "emphasis_visual": "SplitText 温暖金句定格 + 2s 克制片尾卡 BGM 淡出",
+        "key_takeaway": "下午 15:00 后尽量停喝咖啡因"
+      },
+      "sfx": [
+        { "name": "pop", "trigger_word": "记住啦", "volume_db": -15 }
+      ]
+    }
+  ]
+}

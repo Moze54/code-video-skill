@@ -1,0 +1,11 @@
+{
+  "project": "studio-intro",
+  "title": "Code Video Studio：一句话需求，代码出一条专业视频",
+  "thesis": "这台『八阶段制片引擎』把选题、脚本、素材、真人级配音、多风格动画、混音、质检全流程自动化，十分钟出一条1080p成片，而且成片没有AI模板味。",
+  "target_audience": "想低成本高频出视频的创作者、开发者与产品/运营",
+  "style": { "primary": "dev-explainer", "secondary": "meme-comedy", "mix_ratio": "75/25" },
+  "visual_theme": "multi-scene-heterogeneous",
+  "video_config": { "width": 1920, "height": 1080, "fps": 30, "crf": 16, "target_duration_sec": 74 },
+  "voice_config": { "provider": "siliconflow", "voice_id": "FunAudioLLM/CosyVoice2-0.5B:alex" },
+  "engine": "html_playwright"
+}

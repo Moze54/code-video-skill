@@ -1,0 +1,93 @@
+{
+  "video": "output/final.mp4",
+  "summary": {
+    "total": 13,
+    "fail": 0,
+    "warn": 0,
+    "passed": true
+  },
+  "contact_sheet": "qa/contact_sheet.jpg",
+  "motion_strips": [
+    "qa/motion_strips/*.jpg"
+  ],
+  "checks": [
+    {
+      "category": "video",
+      "name": "resolution",
+      "status": "PASS",
+      "detail": "1920x1080 (预期 1920x1080)"
+    },
+    {
+      "category": "video",
+      "name": "codec_compat",
+      "status": "PASS",
+      "detail": "h264 / yuv420p"
+    },
+    {
+      "category": "sync",
+      "name": "video_vs_timeline",
+      "status": "PASS",
+      "detail": "视频 75.200s vs 时间轴 75.200s (误差 0.0ms)"
+    },
+    {
+      "category": "sync",
+      "name": "audio_vs_video",
+      "status": "PASS",
+      "detail": "视频 75.200s vs 音频 75.200s (误差 0.0ms)"
+    },
+    {
+      "category": "audio",
+      "name": "loudness_lufs",
+      "status": "PASS",
+      "detail": "集成响度 -16.8 LUFS (目标 -14 LUFS)"
+    },
+    {
+      "category": "audio",
+      "name": "true_peak",
+      "status": "PASS",
+      "detail": "峰值 -1.3 dBFS (需 ≤ -0.5 dBFS 防削波)"
+    },
+    {
+      "category": "retention",
+      "name": "muted_autoplay_caption",
+      "status": "PASS",
+      "detail": "首条字幕于 0.10s 出现（满足静音自动播放 2.5s 内见字要求）"
+    },
+    {
+      "category": "assets",
+      "name": "manifest_files_exist",
+      "status": "PASS",
+      "detail": "全部素材存在"
+    },
+    {
+      "category": "assets",
+      "name": "asset_resolution",
+      "status": "PASS",
+      "detail": "分辨率达标"
+    },
+    {
+      "category": "assets",
+      "name": "cross_project_reuse",
+      "status": "PASS",
+      "detail": "BGM/SFX/表情包无跨项目雷同复用"
+    },
+    {
+      "category": "captions",
+      "name": "subtitle_timing",
+      "status": "PASS",
+      "detail": "共 30 条字幕，越界 0，重叠 0"
+    },
+    {
+      "category": "visual",
+      "name": "contact_sheet_ready",
+      "status": "PASS",
+      "detail": "已生成审片接触表 <relative path>（请用 Read 工具亲眼审片！）"
+    },
+    {
+      "category": "retention",
+      "name": "platform_safezone_frames",
+      "status": "PASS",
+      "detail": "已生成平台 UI 遮挡安全区审帧图 <relative path>（请亲眼确认红区内无关键信息/字幕被遮挡）"
+    }
+  ]
+}

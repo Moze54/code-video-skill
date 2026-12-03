@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Code Video Studio — 反 AI 味编辑部与爆笑表情包示范场景</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F4EFE6; }
+    #stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      transform-origin: center center;
+    }
+    /* 极细微纸面点阵（仅手账风激活） */
+    #dot-grid {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      background-image: radial-gradient(rgba(26,26,26,0.16) 1.4px, transparent 1.4px);
+      background-size: 28px 28px;
+    }
+    /* 顶栏报刊索引条（去 AI 味：像经济学人/Vox，而非发光 SaaS） */
+    #masthead {
+      position: absolute; top: 52px; left: 96px; right: 96px;
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 18px; border-bottom: 2px solid #161614;
+      font-size: 20px; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    /* 4:6 不对称编辑部主网格 */
+    #main-grid {
+      position: absolute; top: 150px; left: 96px; right: 96px; bottom: 180px;
+      display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 64px; align-items: center;
+    }
+    .kicker {
+      display: inline-block; padding: 6px 14px; font-size: 20px; font-weight: 700;
+      letter-spacing: 0.08em; margin-bottom: 26px;
+    }
+    #headline {
+      font-size: 84px; line-height: 1.14; font-weight: 900; letter-spacing: -0.02em;
+      margin-bottom: 32px;
+    }
+    .hl-wrap { position: relative; display: inline-block; z-index: 1; }
+    .hl-bar {
+      position: absolute; left: -6px; right: -6px; bottom: 4px; height: 32px;
+      z-index: -1; transform-origin: left center; transform: scaleX(0);
+    }
+    #thesis-card {
+      padding: 28px 32px; border-left: 5px solid #C93B2B;
+      font-size: 29px; line-height: 1.55; font-weight: 500;
+    }
+    /* 右侧真实证据/数据剪报卡片（带物理倾斜与硬投影/纸投影） */
+    #evidence-frame {
+      position: relative; padding: 34px; transform-origin: center center;
+    }
+    .clipping-header {
+      display: flex; justify-content: space-between; font-size: 18px;
+      padding-bottom: 14px; margin-bottom: 24px; border-bottom: 1px solid currentColor;
+      opacity: 0.72;
+    }
+    .metric-row { display: flex; align-items: baseline; gap: 18px; margin-bottom: 18px; }
+    #metric-num { font-size: 112px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; }
+    .metric-unit { font-size: 32px; font-weight: 700; }
+    .bar-track { height: 22px; background: rgba(0,0,0,0.08); margin: 18px 0 28px; overflow: hidden; }
+    #bar-fill { height: 100%; width: 0%; }
+    .clipping-note { font-size: 24px; line-height: 1.5; }
+    /* 搞笑表情包贴纸弹窗（拍立得白边 + 手账硬阴影，绝不糊脸挡字幕） */
+    #meme-sticker {
+      position: absolute; right: 92px; bottom: 158px; width: 310px;
+      background: #FFFFFF; border: 3px solid #1A1A1A;
+      box-shadow: 7px 7px 0 #1A1A1A; padding: 14px 14px 18px;
+      transform-origin: bottom right; opacity: 0;
+    }
+    .meme-art {
+      width: 100%; height: 180px; background: #FFF5D6; border: 2px solid #1A1A1A;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .meme-caption {
+      margin-top: 10px; text-align: center; font-size: 24px; font-weight: 900; color: #1A1A1A;
+    }
+    /* L5 底部干净可读字幕条（单行 ≤16 字，深墨半透明柔底） */
+    #subtitle-box {
+      position: absolute; left: 0; right: 0; bottom: 56px;
+      display: flex; justify-content: center; pointer-events: none;
+    }
+    #subtitle-pill {
+      background: rgba(20, 19, 17, 0.84); color: #FAF7F0;
+      padding: 12px 30px; border-radius: 6px;
+      font-size: 40px; font-weight: 700; letter-spacing: 0.03em;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+    }
+    .sub-word { display: inline-block; transition: none; }
+    /* 极克制纸面颗粒叠加 */
+    #grain {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div id="dot-grid"></div>
+    <header id="masthead">
+      <span id="mast-left">VOL. 01 · EDITORIAL ESSAY</span>
+      <span id="mast-right">FIG 01 / COFFEE MYTH</span>
+    </header>
+
+    <main id="main-grid">
+      <section>
+        <div id="kicker" class="kicker">反常识真相</div>
+        <h1 id="headline">
+          咖啡从没给你<br/>
+          <span class="hl-wrap">充过一度电<span id="hl-bar" class="hl-bar"></span></span>
+        </h1>
+        <div id="thesis-card">
+          它只是把大脑里的「疲劳报警器」贴上了黑胶带——<br/>
+          今天借的清醒，今晚加倍来还。
+        </div>
+      </section>
+
+      <aside id="evidence-frame">
+        <div class="clipping-header">
+          <span>ADENOSINE RECEPTOR BLOCKADE</span>
+          <span>HALF-LIFE ≈ 5.7 HRS</span>
+        </div>
+        <div class="metric-row">
+          <span id="metric-num">0</span>
+          <span class="metric-unit">% 真实能量供给</span>
+        </div>
+        <div class="bar-track"><div id="bar-fill"></div></div>
+        <p class="clipping-note">
+          咖啡因分子与疲劳信号「腺苷」结构高度相似，靠抢占受体让你暂时感觉不到累。
+        </p>
+      </aside>
+    </main>
+
+    <!-- 示范矢量高清表情包贴纸（实际生产时可直接替换 <img> 挂载 assets/ 里的 GIF/梗图） -->
+    <div id="meme-sticker">
+      <div class="meme-art">
+        <svg viewBox="0 0 240 160" width="240" height="160">
+          <!-- 简笔震惊猫猫（纯矢量 4K 锐利） -->
+          <path d="M55 140 Q55 58 80 42 L72 16 L104 34 Q120 30 136 34 L168 16 L160 42 Q185 58 185 140 Z"
+                fill="#FFFFFF" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+          <circle cx="96" cy="78" r="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4.5"/>
+          <circle cx="144" cy="78" r="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4.5"/>
+          <circle cx="96" cy="78" r="4.5" fill="#1A1A1A"/>
+          <circle cx="144" cy="78" r="4.5" fill="#1A1A1A"/>
+          <ellipse cx="120" cy="112" rx="14" ry="18" fill="#E63946" stroke="#1A1A1A" stroke-width="4.5"/>
+          <path d="M36 52 L50 62 M32 82 L48 82 M204 52 L190 62 M208 82 L192 82"
+                stroke="#E63946" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="meme-caption">打工人当场破防！</div>
+    </div>
+
+    <div id="subtitle-box">
+      <div id="subtitle-pill"></div>
+    </div>
+    <canvas id="grain" width="1920" height="1080"></canvas>
+  </div>
+
+  <script src="./stage_runtime.js"></script>
+  <script>
+    const theme = CVS.getTheme();
+    window.VIDEO_FPS = CVS.getQueryNumber('fps', 30);
+    window.DURATION = CVS.getQueryNumber('dur', 5.0);
+
+    // 1. 注入主题 token（零硬编码、彻底去 AI 味）
+    const stage = document.getElementById('stage');
+    document.body.style.background = theme.bg;
+    stage.style.background = theme.bg;
+    stage.style.color = theme.ink;
+    stage.style.fontFamily = theme.fontBody;
+
+    document.getElementById('dot-grid').style.opacity = theme.dotGrid ? '1' : '0';
+    const mast = document.getElementById('masthead');
+    mast.style.borderBottomColor = theme.ink;
+    mast.style.fontFamily = theme.fontMono;
+    mast.style.color = theme.muted;
+
+    const kicker = document.getElementById('kicker');
+    kicker.style.background = theme.accent;
+    kicker.style.color = '#FFFFFF';
+    kicker.style.fontFamily = theme.fontMono;
+
+    const headline = document.getElementById('headline');
+    headline.style.fontFamily = theme.fontHeading;
+
+    const hlBar = document.getElementById('hl-bar');
+    hlBar.style.background = theme.highlight;
+
+    const thesisCard = document.getElementById('thesis-card');
+    thesisCard.style.borderLeftColor = theme.accent;
+    thesisCard.style.background = theme.surface;
+
+    const evFrame = document.getElementById('evidence-frame');
+    evFrame.style.background = theme.surface;
+    evFrame.style.border = `${theme.borderWidth}px solid ${theme.line}`;
+    evFrame.style.boxShadow = theme.hardShadow
+      ? `8px 8px 0 ${theme.ink}`
+      : '0 18px 42px rgba(22, 22, 20, 0.08)';
+
+    document.getElementById('metric-num').style.color = theme.accent;
+    document.getElementById('bar-fill').style.background = theme.accent;
+
+    // 预生成确定性纸张细颗粒（不在 renderFrame 中重复生成，性能极高）
+    if (theme.paperGrain > 0) {
+      const gCanvas = document.getElementById('grain');
+      const gCtx = gCanvas.getContext('2d');
+      const img = gCtx.createImageData(1920, 1080);
+      const rand = CVS.mulberry32(20261202);
+      const alphaMax = Math.round(255 * theme.paperGrain);
+      for (let i = 0; i < img.data.length; i += 4) {
+        const v = rand() > 0.5 ? 255 : 0;
+        img.data[i] = v;
+        img.data[i + 1] = v;
+        img.data[i + 2] = v;
+        img.data[i + 3] = Math.round(rand() * alphaMax);
+      }
+      gCtx.putImageData(img, 0, 0);
+    }
+
+    // 示范字幕时间轴（生产环境从 captions.json 加载）
+    const demoCaptions = [
+      { start: 0.15, end: 2.25, text: '每天早上灌下一杯冰美式', highlight: '冰美式' },
+      { start: 2.25, end: 4.85, text: '醒醒吧，咖啡从没给你充过一度电！', highlight: '一度电' },
+    ];
+
+    const subPill = document.getElementById('subtitle-pill');
+    const memeEl = document.getElementById('meme-sticker');
+    const metricEl = document.getElementById('metric-num');
+    const barFill = document.getElementById('bar-fill');
+
+    // 2. 确定性逐帧渲染函数（遵守全部 10 条电影级动效铁律）
+    window.renderFrame = function (t, frame) {
+      const dur = window.DURATION;
+
+      // 镜头震动（踩在 2.35s 表情包反转砸入瞬间）
+      const shk = CVS.screenShake(t, 2.35, 0.22, 9);
+      const subtleZoom = 1 + 0.015 * CVS.clamp(t / dur, 0, 1);
+      stage.style.transform = `translate(${shk.x.toFixed(2)}px, ${shk.y.toFixed(2)}px) scale(${subtleZoom.toFixed(4)})`;
+
+      // 错峰入场（Stagger 0.0s / 0.12s / 0.28s / 0.42s），多属性组合
+      const pKicker = CVS.ease.outExpo(CVS.progress(t, 0.05, 0.40));
+      kicker.style.opacity = pKicker;
+      kicker.style.transform = `translateY(${((1 - pKicker) * 24).toFixed(1)}px)`;
+
+      const pHead = CVS.spring(t - 0.15, { stiffness: 170, damping: 20 });
+      headline.style.opacity = CVS.clamp(pHead * 1.4, 0, 1);
+      headline.style.transform = `translateY(${((1 - pHead) * 34).toFixed(1)}px)`;
+
+      // 荧光笔从左到右动态划亮关键词
+      const pHl = CVS.ease.outQuint(CVS.progress(t, 0.65, 0.55));
+      hlBar.style.transform = `scaleX(${pHl.toFixed(4)})`;
+
+      const pThesis = CVS.ease.outExpo(CVS.progress(t, 0.45, 0.50));
+      thesisCard.style.opacity = pThesis;
+      thesisCard.style.transform = `translateY(${((1 - pThesis) * 26).toFixed(1)}px)`;
+
+      // 右侧证据剪报：物理弹簧入场 + 悬停微呼吸 + 退场快于入场
+      const pEvIn = CVS.spring(t - 0.35, { stiffness: 150, damping: 18 });
+      const pEvOut = CVS.ease.inCubic(CVS.progress(t, dur - 0.26, 0.24));
+      const idleFloat = Math.sin(t * 2.1) * 3.5;
+      const evScale = CVS.lerp(0.94, 1.0, pEvIn) * (1 - 0.05 * pEvOut);
+      evFrame.style.opacity = (CVS.clamp(pEvIn * 1.5, 0, 1) * (1 - pEvOut)).toFixed(3);
+      evFrame.style.transform = `translateY(${(((1 - pEvIn) * 40) + idleFloat).toFixed(1)}px) rotate(${CVS.lerp(3.5, -1.2, pEvIn).toFixed(2)}deg) scale(${evScale.toFixed(4)})`;
+
+      // 数字计数与进度条动画（模拟“看似涨满 → 骤降归 0”的戏剧化反转）
+      const rise = CVS.ease.outCubic(CVS.progress(t, 0.75, 1.2));
+      const crash = CVS.ease.outExpo(CVS.progress(t, 2.35, 0.35));
+      const val = Math.round(98 * rise * (1 - crash));
+      metricEl.textContent = String(val);
+      barFill.style.width = `${(98 * rise * (1 - crash)).toFixed(1)}%`;
+
+      // 表情包贴纸在 2.35s 精准 Q 弹砸入，停留 1.5s 后干脆退场
+      const mStart = 2.35, mDur = 1.55;
+      if (t >= mStart && t <= mStart + mDur + 0.25) {
+        const mIn = CVS.spring(t - mStart, { stiffness: 290, damping: 11 });
+        const mOut = CVS.ease.inCubic(CVS.progress(t, mStart + mDur, 0.22));
+        const wobble = Math.sin((t - mStart) * 16) * 2.2 * Math.max(0, 1 - (t - mStart) * 1.2);
+        const s = Math.max(0.01, mIn * (1 - mOut));
+        memeEl.style.opacity = Math.min(1, s * 2).toFixed(3);
+        memeEl.style.transform = `scale(${s.toFixed(4)}) rotate(${(-4 + wobble).toFixed(2)}deg)`;
+      } else {
+        memeEl.style.opacity = '0';
+      }
+
+      // L5 同步字幕（带重点词强调色）
+      const active = demoCaptions.find((c) => t >= c.start && t < c.end);
+      if (active) {
+        subPill.style.display = 'block';
+        const parts = active.text.split(active.highlight);
+        if (parts.length === 2) {
+          subPill.innerHTML = `${parts[0]}<span style="color:${theme.highlight}">${active.highlight}</span>${parts[1]}`;
+        } else {
+          subPill.textContent = active.text;
+        }
+      } else {
+        subPill.style.display = 'none';
+      }
+    };
+
+    document.fonts.ready.then(() => {
+      window.renderFrame(0, 0);
+      window.__ready = true;
+    });
+  </script>
+</body>
+</html>

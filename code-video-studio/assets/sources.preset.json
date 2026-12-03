@@ -1,0 +1,84 @@
+{
+  "version": "1.2",
+  "region_strategy": "CN-First（中文关键词自动优先国内直连源与本地库，免代理秒抓中文表情包/中文实拍图；国际免费商用源作为高清 4K 视频与 CC 音效互补）",
+  "principle": "真实素材与代码动效结合：优先使用真实高清视频/实拍图/真实表情包/真实BGM与SFX，代码负责剪辑编排、反AI味版式、数据可视化、动态高亮与词级字幕，禁止偷懒把本该用真实素材的画面全部用代码硬画。",
+  "local_library_env": "CVS_ASSET_LIBRARY",
+  "domestic_web_portals_for_local_lib": {
+    "videos": ["爱给网 CC专区 (aigei.com)", "菜鸟图库 (sucai999.com)", "Pexels 中文版 (pexels.com/zh-cn)"],
+    "memes": ["爱给网表情包 (aigei.com)", "闪萌 (weshineapp.com)", "ChineseBQB 开源中文斗图库"],
+    "sfx_bgm": ["耳聆网 CC音效 (ear0.com)", "淘声网 (tosound.com)", "爱给网免费商用音效 (aigei.com)", "飞声无版权音乐 (freesound.cn)"]
+  },
+  "categories": {
+    "video": {
+      "label": "真实高清视频 B-Roll",
+      "priority_order": ["local_lib", "pexels_video", "pixabay_video", "wikimedia_video", "archive_video", "nasa_video"],
+      "sources": {
+        "local_lib": { "auth": "none", "env": "CVS_ASSET_LIBRARY", "region": "local", "desc": "本地常驻素材库（<lib>/videos/，可囤爱给网/菜鸟图库等国内视频）" },
+        "pexels_video": { "auth": "free_api_key", "env": "PEXELS_API_KEY", "region": "cn_accessible", "url": "https://www.pexels.com/zh-cn/api/", "desc": "国内通常可直连，支持中文搜索 (locale=zh-CN)，免费商用 1080p/4K 实拍" },
+        "pixabay_video": { "auth": "free_api_key", "env": "PIXABAY_API_KEY", "region": "global", "url": "https://pixabay.com/api/docs/", "desc": "免费免署名 1080p/4K 视频片段（支持 lang=zh）" },
+        "wikimedia_video": { "auth": "none", "region": "global", "desc": "零密钥公开 CC/公有领域科普与真实记录视频（自动转码 H.264 MP4）" },
+        "archive_video": { "auth": "none", "region": "global", "desc": "零密钥 Internet Archive 真实历史/复古/商业纪录片影像" },
+        "nasa_video": { "auth": "none", "region": "global", "desc": "零密钥 NASA 4K 太空/地球/航天真实影像" }
+      }
+    },
+    "image": {
+      "label": "真实高清图片 / 中文实拍 / 历史档案",
+      "priority_order": ["local_lib", "pexels_photo", "bing_cn_image", "pixabay_photo", "openverse_image", "wikimedia_image"],
+      "priority_order_zh": ["local_lib", "bing_cn_image", "pexels_photo", "openverse_image", "wikimedia_image"],
+      "agent_builtin_fallback": "mcp__plugin_image-search_image_search__search_image",
+      "sources": {
+        "local_lib": { "auth": "none", "env": "CVS_ASSET_LIBRARY", "region": "local", "desc": "本地常驻图库（<lib>/images/）" },
+        "bing_cn_image": { "auth": "none", "region": "cn_direct", "desc": "零密钥国内直连必应中国高清图（自动过滤视觉中国/摄图网等水印域名，支持中文热词实拍）" },
+        "pexels_photo": { "auth": "free_api_key", "env": "PEXELS_API_KEY", "region": "cn_accessible", "desc": "支持中文检索的免费商用高清现代摄影" },
+        "pixabay_photo": { "auth": "free_api_key", "env": "PIXABAY_API_KEY", "region": "global", "desc": "免费商用照片与插画" },
+        "openverse_image": { "auth": "none", "region": "global", "desc": "零密钥 Openverse 8亿+ CC 授权高清图" },
+        "wikimedia_image": { "auth": "none", "region": "global", "desc": "零密钥 Wikimedia Commons 人物/历史/科学档案图" }
+      }
+    },
+    "meme": {
+      "label": "中文表情包 / 动态 GIF / 搞笑梗图",
+      "priority_order": ["local_lib", "bing_cn_meme", "shanmeng", "klipy", "giphy", "imgflip_meme"],
+      "priority_order_zh": ["local_lib", "shanmeng", "bing_cn_meme", "klipy", "imgflip_meme"],
+      "agent_builtin_fallback": "mcp__plugin_image-search_image_search__search_image",
+      "note": "中文搞笑视频优先本地梗图库 + bing_cn_meme（国内直连秒抓熊猫头/猫猫/柴犬静图与GIF动图，自动转帧可控MP4）+ 闪萌API + ZCode 内置 search_image",
+      "sources": {
+        "local_lib": { "auth": "none", "env": "CVS_ASSET_LIBRARY", "region": "local", "desc": "本地常驻中文表情包库（<lib>/memes/）" },
+        "bing_cn_meme": { "auth": "none", "region": "cn_direct", "desc": "零密钥国内直连抓中文表情包/GIF动图（熊猫头/猫猫/柴犬/B站热梗，自动过滤水印站并转帧可控MP4）" },
+        "shanmeng": { "auth": "api_key", "env": "SHANMENG_API_KEY", "region": "cn_direct", "desc": "闪萌国内千万级中文动图/神配图商用 API" },
+        "klipy": { "auth": "free_api_key", "env": "KLIPY_API_KEY", "region": "global", "url": "https://klipy.com/developers", "desc": "2026 Tenor 关停后的国际免费动态 GIF 替代主力" },
+        "giphy": { "auth": "api_key", "env": "GIPHY_API_KEY", "region": "global", "desc": "经典英文反应 GIF 库" },
+        "imgflip_meme": { "auth": "none", "region": "global", "desc": "零密钥国际经典梗图模板库" }
+      }
+    },
+    "sfx": {
+      "label": "喜剧 / 转场 / 强调音效（SFX）",
+      "priority_order": ["local_lib", "freesound", "openverse_audio", "wikimedia_audio"],
+      "note": "强烈建议从国内耳聆网(ear0.com)/爱给网CC专区/淘声网(tosound.com)整理常用10个核心音效进 CVS_ASSET_LIBRARY/sfx/，脚本第一优先秒级复用",
+      "sources": {
+        "local_lib": { "auth": "none", "env": "CVS_ASSET_LIBRARY", "region": "local", "desc": "本地常驻音效包（<lib>/sfx/，推荐囤耳聆网/爱给网 CC 音效）" },
+        "freesound": { "auth": "free_api_key", "env": "FREESOUND_API_KEY", "region": "global", "url": "https://freesound.org/apiv2/apply/", "desc": "专业电影与短视频级真实音效库" },
+        "openverse_audio": { "auth": "none", "region": "global", "desc": "零密钥 Openverse 音频 API（原生聚合海量 Freesound CC0/CC-BY 真实音效）" },
+        "wikimedia_audio": { "auth": "none", "region": "global", "desc": "零密钥 Wikimedia 公开音效采样" }
+      }
+    },
+    "bgm": {
+      "label": "免版权背景配乐（BGM）",
+      "priority_order": ["local_lib", "openverse_audio", "wikimedia_audio"],
+      "note": "国内推荐从飞声音乐库(freesound.cn)/爱给网免费商用专区/耳聆网下载免版权纯音乐放进 CVS_ASSET_LIBRARY/bgm/",
+      "sources": {
+        "local_lib": { "auth": "none", "env": "CVS_ASSET_LIBRARY", "region": "local", "desc": "本地常驻配乐库（<lib>/bgm/）" },
+        "openverse_audio": { "auth": "none", "region": "global", "desc": "零密钥 Openverse CC 授权配乐" },
+        "wikimedia_audio": { "auth": "none", "region": "global", "desc": "零密钥公有领域/CC 授权器乐" }
+      }
+    },
+    "voice": {
+      "label": "真人级自然配音（TTS — 国内第一梯队优先）",
+      "priority_order": ["minimax", "volcengine", "qwen_tts", "fish_audio", "indextts", "cosyvoice_local", "fish_local", "elevenlabs", "edge_tuned"],
+      "tiers": {
+        "tier_s_cn_first": ["minimax", "volcengine", "qwen_tts", "fish_audio", "elevenlabs"],
+        "tier_a_cn_open_local": ["indextts", "cosyvoice_local", "fish_local"],
+        "tier_b_zero_key_fallback": ["edge_tuned"]
+      }
+    }
+  }
+}

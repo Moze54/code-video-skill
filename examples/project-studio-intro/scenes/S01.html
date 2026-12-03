@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1920px; height: 1080px; overflow: hidden; }
+    #wrap {
+      position: relative; width: 1920px; height: 1080px;
+      background: #FBF7EE;
+      background-image: radial-gradient(rgba(26,26,26,0.14) 1.5px, transparent 1.5px);
+      background-size: 28px 28px; font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      transform-origin: center center;
+    }
+    .no-chip {
+      position: absolute; padding: 16px 34px; background: #FFFFFF;
+      border: 4px solid #1A1A1A; box-shadow: 8px 8px 0 #1A1A1A;
+      font-size: 54px; font-weight: 900; color: #1A1A1A; opacity: 0;
+    }
+    .no-chip b { color: #E63946; }
+    #c1 { left: 200px; top: 200px; }
+    #c2 { left: 520px; top: 370px; }
+    #c3 { left: 340px; top: 540px; }
+    #headline {
+      position: absolute; left: 0; right: 0; top: 730px; text-align: center;
+      font-size: 120px; font-weight: 900; color: #161614; letter-spacing: -0.02em;
+    }
+    #headline .accent { color: #E63946; }
+    #tape {
+      position: absolute; left: -20px; top: 96px; background: #E63946; color: #FFF;
+      padding: 12px 30px; font-size: 30px; font-weight: 900; border: 4px solid #1A1A1A;
+      box-shadow: 6px 6px 0 #1A1A1A; transform: rotate(-7deg) scale(0); opacity: 0;
+    }
+    #meme-pop {
+      position: absolute; right: 90px; bottom: 150px; width: 300px; background: #FFF;
+      border: 4px solid #1A1A1A; box-shadow: 9px 9px 0 #1A1A1A; padding: 12px 12px 16px;
+      opacity: 0; transform-origin: bottom right; z-index: 30;
+    }
+    #meme-pop video { width: 100%; height: 230px; object-fit: contain; border: 3px solid #1A1A1A; display: block; background: #FFFDF7; }
+    #meme-pop .cap { margin-top: 10px; text-align: center; font-size: 24px; font-weight: 900; }
+    #subtitle-layer { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; z-index: 60; }
+    #subtitle-pill {
+      display: none; background: rgba(20,19,17,0.88); color: #FAF7F0;
+      padding: 13px 34px; border-radius: 8px; font-size: 42px; font-weight: 800;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.22);
+    }
+  </style>
+</head>
+<body>
+  <div id="wrap">
+    <div id="tape">设备成本：0 台 · 软件成本：0 套</div>
+    <div id="c1" class="no-chip"><b>不用</b>摄像机</div>
+    <div id="c2" class="no-chip"><b>不用</b>剪辑软件</div>
+    <div id="c3" class="no-chip"><b>不用</b>配音演员</div>
+    <div id="headline">一条专业视频，<span class="accent">代码直接生成</span>！</div>
+    <div id="meme-pop">
+      <video id="vid-panda" data-sync-media data-offset="0" data-loop="true" src="../assets/meme_a.mp4"></video>
+      <div class="cap">就这？代码拍的！</div>
+    </div>
+    <div id="subtitle-layer"><div id="subtitle-pill"></div></div>
+  </div>
+  <script src="./stage_runtime.js"></script>
+  <script>window.CVS_SUB_KEYWORDS = ["代码直接生成", "专业视频"];</script>
+  <script src="./captions.js"></script>
+  <script>
+    window.VIDEO_FPS = 30;
+    window.DURATION = CVS.getQueryNumber('dur', 6.8);
+    const wrap = document.getElementById('wrap');
+
+    window.renderFrame = async function (t, frame) {
+      await CVS.syncMedia(t);
+      const shot = window.CVSShot;
+      const memeT = shot && shot.resolved_memes && shot.resolved_memes[0]
+        ? shot.resolved_memes[0].local_start_sec : 4.6;
+      const memeDur = shot && shot.resolved_memes && shot.resolved_memes[0]
+        ? shot.resolved_memes[0].duration_sec : 2.2;
+      document.getElementById('vid-panda').dataset.start = String(memeT);
+
+      CVS.transition(wrap, 'zoom-punch', CVS.progress(t, 0, 0.32));
+      document.body.style.opacity = (1 - CVS.ease.inCubic(CVS.progress(t, window.DURATION - 0.38, 0.38))).toFixed(3);
+            const shk = CVS.screenShake(t, memeT, 0.24, 10);
+      wrap.style.transform += ` translate(${shk.x.toFixed(1)}px, ${shk.y.toFixed(1)}px)`;
+
+      CVS.fx.splitReveal(document.getElementById('headline'), t, 3.4, { stagger: 0.035, dy: 60 });
+      [['c1', 0.15], ['c2', 0.85], ['c3', 1.65]].forEach(([id, s]) => {
+        const el = document.getElementById(id);
+        const p = CVS.spring(t - s, { stiffness: 260, damping: 14 });
+        el.style.opacity = CVS.clamp(p * 1.8, 0, 1).toFixed(3);
+        el.style.transform = `translateY(${((1 - p) * 46).toFixed(1)}px) rotate(${((1 - p) * -5).toFixed(2)}deg)`;
+      });
+      const pTape = CVS.spring(t - 2.6, { stiffness: 280, damping: 13 });
+      const tape = document.getElementById('tape');
+      tape.style.opacity = CVS.clamp(pTape * 1.8, 0, 1).toFixed(3);
+      tape.style.transform = `rotate(-7deg) scale(${CVS.lerp(1.5, 1, pTape).toFixed(3)})`;
+
+      const mp = document.getElementById('meme-pop');
+      const pIn = CVS.spring(t - memeT, { stiffness: 300, damping: 11 });
+      const pOut = CVS.ease.inCubic(CVS.progress(t, memeT + memeDur, 0.22));
+      const s = Math.max(0.01, pIn * (1 - pOut));
+      mp.style.opacity = Math.min(1, s * 2.2).toFixed(3);
+      mp.style.transform = `scale(${s.toFixed(3)}) rotate(${(-4 + Math.sin((t - memeT) * 14) * 2.4 * Math.max(0, 1 - (t - memeT)).toFixed(2) * 1).toFixed(2)}deg)`;
+
+      if (window.CVSSubs) CVSSubs.update(t);
+    };
+    CVS.preloadMedia().then(async () => {
+      await window.renderFrame(0, 0);
+      window.__ready = true;
+    }).catch((e) => { window.__bootError = String(e); });
+  </script>
+</body>
+</html>

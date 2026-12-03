@@ -1,0 +1,35 @@
+{
+  "_guide": "示例：2026-12 调研的「职场吐槽」类型爆款形态画像（实际使用时用 trend_radar.py --init 生成并按实时调研填写）",
+  "genre": "职场吐槽",
+  "researched_at": "2026-12-03",
+  "platforms_observed": ["douyin", "bilibili"],
+  "evidence": [
+    {
+      "url": "https://www.douyin.com/search/职场吐槽周榜第一（示例）",
+      "why_hot": "开头 2 秒直接还原会议室崩溃现场，弹幕疯狂共鸣",
+      "observed_form": "48s；实拍第一视角+群聊气泡弹窗；逐词大字字幕；每 2.5s 一切换；BGM 轻快拨弦+社死骤停"
+    },
+    {
+      "url": "https://www.bilibili.com/video/BVxxx（示例）",
+      "why_hot": "把加班文化做成数据对比表，收藏率极高",
+      "observed_form": "72s；瑞士网格数据卡+荧光划重点；whip pan 转场；结尾 S/A/F 级盖章定级"
+    }
+  ],
+  "hook_pattern": "2-3秒冲突现场直击（会议室/工位崩溃瞬间），反对自我介绍式开场",
+  "duration_sec": { "min": 40, "max": 75, "sweet_spot": 55 },
+  "beat_density": "2-3秒一切换，每12-15秒一个小爆点，高潮前必有0.5s BGM骤停",
+  "caption_style": "逐词高亮超大字居中偏下，关键词用强调色+描边",
+  "visual_motifs": ["实拍第一视角", "群聊气泡逐条弹出", "手写批注红圈", "分屏对比", "考勤/工资条截图马赛克梗图"],
+  "transitions": ["hard-cut 踩鼓点", "skew-whip 鞭摇", "社死瞬间 flash-cut+骤停"],
+  "bgm_vibe": "轻快拨弦/爵士打底，人声闪避；社死与反转用 mute_windows 骤停；副歌卡在高潮帧",
+  "cover_style": "超大字关键词(≤6字)+真实崩溃表情包拍立得；统一黄色荧光底+期号徽章系列感",
+  "persona": "毒舌损友吐槽型（sharp-friend），短句+反问+自嘲",
+  "derived_design": {
+    "primary_style": "meme-comedy（70%）+ data-journalism（30% 混搭工资条数据卡）",
+    "theme": "comic-scrapbook",
+    "animation_libs": ["gsap（SplitText 砸字）", "rough（手写批注红圈）", "matter（工资条纸张掉落）"],
+    "transitions": ["hard-cut", "skew-whip", "flash-cut"],
+    "notes": "当期该类型正在从纯表情包流转向『实拍第一视角+数据证据卡』混合形态，故主风格保留手账喜剧、混搭30%瑞士数据；封面沿用系列感黄底+期号徽章提升账号辨识"
+  },
+  "imitation_boundary": "只仿形态（钩子/节奏/版式/转场/封面体系），文案、素材、具体桥段全部原创"
+}

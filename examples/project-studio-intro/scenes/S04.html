@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1920px; height: 1080px; overflow: hidden; }
+    #wrap { position: relative; width: 1920px; height: 1080px; background: #1B1D21; color: #E6E4DD;
+      font-family: "Noto Sans SC", sans-serif; }
+    h1 { position: absolute; left: 110px; top: 90px; font-size: 66px; font-weight: 900; }
+    h1 .hl { color: #E09145; }
+    .meta { position: absolute; right: 110px; top: 112px; font-family: Consolas, monospace; color: #8F949E; font-size: 22px; }
+    #wave { position: absolute; left: 110px; top: 250px; }
+    .voice-card {
+      position: absolute; background: #23262C; border: 2px solid #32363F; padding: 22px 28px;
+      opacity: 0; transform: translateY(30px);
+    }
+    #vc1 { left: 110px; top: 640px; width: 560px; }
+    #vc2 { left: 710px; top: 640px; width: 560px; }
+    .voice-card .t { font-size: 30px; font-weight: 900; color: #E09145; margin-bottom: 10px; }
+    .voice-card .d { font-size: 22px; color: #8F949E; line-height: 1.6; }
+    #karaoke {
+      position: absolute; right: 110px; top: 250px; width: 520px; height: 330px;
+      background: #23262C; border: 2px solid #32363F; padding: 30px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #karaoke .line { font-size: 40px; font-weight: 800; line-height: 1.7; text-align: center; }
+    #karaoke .on { color: #E09145; }
+    #subtitle-layer { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; z-index: 60; }
+    #subtitle-pill { display: none; background: rgba(20,19,17,0.92); color: #FAF7F0; padding: 13px 34px; border-radius: 8px; font-size: 42px; font-weight: 800; border: 1px solid #32363F; }
+  </style>
+</head>
+<body>
+  <div id="wrap">
+    <h1>真人级语音大模型<span class="hl">· 词级同步</span></h1>
+    <div class="meta">TTS ENGINE · WORD-LEVEL SYNC</div>
+    <canvas id="wave" width="1000" height="330"></canvas>
+    <div id="karaoke"><div id="k-line" class="line"></div></div>
+    <div id="vc1" class="voice-card"><div class="t">CosyVoice2-0.5B / IndexTTS-2</div><div class="d">语气·情绪·语速·停顿全部可调，支持几秒人声克隆专属声线</div></div>
+    <div id="vc2" class="voice-card"><div class="t">词级时间戳</div><div class="d">逐词对齐毫秒级，字幕高亮、表情包弹出全部踩在字上</div></div>
+    <div id="ai-badge" style="position:absolute;right:110px;top:600px;background:#E09145;color:#1B1D21;
+       font:800 24px 'Noto Sans SC',sans-serif;padding:10px 22px;border:2px solid #32363F;opacity:0;">▲ 你正在听的就是 AI 配音</div>
+    <div id="subtitle-layer"><div id="subtitle-pill"></div></div>
+  </div>
+  <script src="./stage_runtime.js"></script>
+  <script>window.CVS_SUB_KEYWORDS = ["真人级", "毫秒级同步"]; window.CVS_SUB_HL = "#E09145";</script>
+  <script src="./captions.js"></script>
+  <script>
+    window.VIDEO_FPS = 30;
+    window.DURATION = CVS.getQueryNumber('dur', 8.37);
+    const wrap = document.getElementById('wrap');
+    const waveCtx = document.getElementById('wave').getContext('2d');
+    const K_TEXT = ['十', '种', '语', '气', '随', '便', '调', '，', '字', '幕', '逐', '词', '亮'];
+    const kLine = document.getElementById('k-line');
+
+    window.renderFrame = async function (t) {
+      CVS.transition(wrap, 'wipe-up', CVS.progress(t, 0, 0.3));
+      document.body.style.opacity = (1 - CVS.ease.inCubic(CVS.progress(t, window.DURATION - 0.38, 0.38))).toFixed(3);
+            // 确定性波形律动（伪语音包络）
+      waveCtx.clearRect(0, 0, 1000, 330);
+      const rand = CVS.mulberry32(77);
+      const N = 46;
+      for (let i = 0; i < N; i++) {
+        const seedAmp = 0.35 + rand() * 0.65;
+        const env = Math.sin((t * 2.1 + i * 0.55)) * 0.5 + 0.5;
+        const h = (18 + seedAmp * 120 * (0.35 + 0.65 * env));
+        const x = i * (1000 / N) + 6;
+        waveCtx.fillStyle = (i % 7 === 3) ? '#E09145' : '#3A3E46';
+        waveCtx.fillRect(x, 165 - h / 2, 12, h);
+      }
+      // 卡拉OK演示行
+      const idx = Math.min(K_TEXT.length, Math.floor(t / 0.55));
+      kLine.innerHTML = K_TEXT.map((ch, i) =>
+        i < idx ? `<span class="on">${ch}</span>` : `<span style="color:#5A5F68">${ch}</span>`).join('');
+      const pAi = CVS.spring(t - 1.2, { stiffness: 200, damping: 16 });
+      const aiB = document.getElementById('ai-badge');
+      aiB.style.opacity = CVS.clamp(pAi * 1.7, 0, 1).toFixed(3);
+      aiB.style.transform = `translateY(${((1 - pAi) * 24).toFixed(1)}px)`;
+      [['vc1', 3.0], ['vc2', 5.6]].forEach(([id, s]) => {
+        const el = document.getElementById(id);
+        const p = CVS.spring(t - s, { stiffness: 180, damping: 17 });
+        el.style.opacity = CVS.clamp(p * 1.7, 0, 1).toFixed(3);
+        el.style.transform = `translateY(${((1 - p) * 30).toFixed(1)}px)`;
+      });
+      if (window.CVSSubs) CVSSubs.update(t);
+    };
+    document.fonts.ready.then(async () => { await window.renderFrame(0); window.__ready = true; })
+      .catch((e) => { window.__bootError = String(e); });
+  </script>
+</body>
+</html>

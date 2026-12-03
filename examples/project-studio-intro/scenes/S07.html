@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1920px; height: 1080px; overflow: hidden; }
+    #wrap { position: relative; width: 1920px; height: 1080px; background: #141311; color: #EFEAE0;
+      font-family: "Noto Serif SC", Georgia, serif; }
+    /* 宽银幕黑边（高潮展开） */
+    #bar-t, #bar-b { position: absolute; left: 0; right: 0; height: 0; background: #000; z-index: 20; }
+    #bar-t { top: 0; }
+    #bar-b { bottom: 0; }
+    .count {
+      position: absolute; left: 50%; top: 210px; transform: translateX(-50%);
+      font-family: Consolas, monospace; font-size: 54px; font-weight: 800; color: #C89B54;
+      border: 3px solid #C89B54; padding: 10px 34px; letter-spacing: 0.15em; opacity: 0;
+    }
+    h1 {
+      position: absolute; left: 0; right: 0; top: 380px; text-align: center;
+      font-size: 118px; font-weight: 900; letter-spacing: 0.02em;
+    }
+    h1 .gold { color: #C89B54; }
+    .sub {
+      position: absolute; left: 0; right: 0; top: 560px; text-align: center;
+      font-size: 40px; color: #A39C90; opacity: 0;
+    }
+    #qa-lights { position: absolute; left: 0; right: 0; top: 700px; display: flex; justify-content: center; gap: 34px; }
+    .light {
+      padding: 18px 34px; border: 2px solid #33302B; background: #1F1D1A;
+      font-family: "Noto Sans SC", sans-serif; font-size: 30px; font-weight: 800; color: #A39C90;
+      opacity: 0; transform: translateY(24px);
+    }
+    .light.on { color: #2A9D8F; border-color: #2A9D8F; }
+    #canvas-fx { position: absolute; inset: 0; pointer-events: none; z-index: 30; }
+    #subtitle-layer { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; z-index: 60; }
+    #subtitle-pill { display: none; background: rgba(20,19,17,0.92); color: #FAF7F0; padding: 13px 34px; border-radius: 8px; font-size: 42px; font-weight: 800; border: 1px solid #33302B; }
+  </style>
+</head>
+<body>
+  <div id="wrap">
+    <div id="bar-t"></div><div id="bar-b"></div>
+    <div class="count" id="count">剩余渲染时间 10:00</div>
+    <h1 id="h1">十分钟，<span class="gold">1080P 成片</span></h1>
+    <div class="sub" id="sub">素材齐了之后 —— 全流程自动跑完</div>
+    <div id="qa-lights">
+      <div class="light" data-i="0">① 音画对齐</div>
+      <div class="light" data-i="1">② 素材完整</div>
+      <div class="light" data-i="2">③ 画面合规</div>
+      <div class="light" data-i="3">④ 动画合理</div>
+    </div>
+    <canvas id="canvas-fx" width="1920" height="1080"></canvas>
+    <div id="subtitle-layer"><div id="subtitle-pill"></div></div>
+  </div>
+  <script src="./stage_runtime.js"></script>
+  <script>window.CVS_SUB_KEYWORDS = ["最狠的是效率", "十分钟", "四维质检"]; window.CVS_SUB_HL = "#C89B54";</script>
+  <script src="./captions.js"></script>
+  <script>
+    window.VIDEO_FPS = 30;
+    window.DURATION = CVS.getQueryNumber('dur', 9.73);
+    const wrap = document.getElementById('wrap');
+    const fx = document.getElementById('canvas-fx').getContext('2d');
+
+    window.renderFrame = async function (t) {
+      CVS.transition(wrap, 'flash-cut', CVS.progress(t, 0, 0.22));
+      document.body.style.opacity = (1 - CVS.ease.inCubic(CVS.progress(t, window.DURATION - 0.38, 0.38))).toFixed(3);
+            // 宽银幕黑边展开（0.3s-0.8s）
+      const barH = CVS.ease.outQuint(CVS.progress(t, 0.35, 0.5)) * 90;
+      document.getElementById('bar-t').style.height = barH.toFixed(1) + 'px';
+      document.getElementById('bar-b').style.height = barH.toFixed(1) + 'px';
+
+      // 倒计时牌翻入 + 快速滚到 10:00
+      const pC = CVS.spring(t - 0.15, { stiffness: 240, damping: 15 });
+      const cEl = document.getElementById('count');
+      cEl.style.opacity = CVS.clamp(pC * 1.8, 0, 1).toFixed(3);
+      cEl.style.transform = `translateX(-50%) translateY(${((1 - pC) * -40).toFixed(1)}px)`;
+      const pNum = CVS.ease.outExpo(CVS.progress(t, 0.4, 1.6));
+      const mm = Math.max(10, Math.round(24 - 14 * pNum));
+      cEl.textContent = `⏳ 渲染倒计时 ${String(mm).padStart(2, '0')}:00`;
+
+      CVS.fx.splitReveal(document.getElementById('h1'), t, 1.0, { stagger: 0.05, dy: 56 });
+      const pSub = CVS.ease.outExpo(CVS.progress(t, 3.2, 0.5));
+      const sub = document.getElementById('sub');
+      sub.style.opacity = pSub.toFixed(3);
+      sub.style.transform = `translateY(${((1 - pSub) * 24).toFixed(1)}px)`;
+
+      // 四盏绿灯 6.2s 起
+      document.querySelectorAll('.light').forEach((el, i) => {
+        const p = CVS.spring(t - (6.2 + i * 0.35), { stiffness: 220, damping: 15 });
+        el.style.opacity = CVS.clamp(p * 1.7, 0, 1).toFixed(3);
+        el.style.transform = `translateY(${((1 - p) * 24).toFixed(1)}px)`;
+        if (p > 0.25) el.classList.add('on');
+      });
+
+      // 彩纸爆发（6.2s 与 7.4s 两波）
+      fx.clearRect(0, 0, 1920, 1080);
+      CVS.fx.confettiBurst(fx, t, 6.2, { x: 660, y: 720 }, { seed: 311, count: 36 });
+      CVS.fx.confettiBurst(fx, t, 6.5, { x: 1260, y: 720 }, { seed: 922, count: 36 });
+
+      if (window.CVSSubs) CVSSubs.update(t);
+    };
+    document.fonts.ready.then(async () => { await window.renderFrame(0); window.__ready = true; })
+      .catch((e) => { window.__bootError = String(e); });
+  </script>
+</body>
+</html>

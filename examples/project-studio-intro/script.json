@@ -1,0 +1,373 @@
+{
+  "project": "studio-intro",
+  "title": "Code Video Studio：一句话需求，代码出一条专业视频",
+  "style_primary": "dev-explainer",
+  "persona": "geek-senior",
+  "persona_catchphrase": "稳",
+  "target_duration_sec": 82,
+  "video_config": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "voice_config": {
+    "provider": "siliconflow",
+    "voice_id": "FunAudioLLM/CosyVoice2-0.5B:alex"
+  },
+  "pronunciation_hints": {},
+  "audio_design": {
+    "bgm_plan": [
+      {
+        "file": "assets/bgm_main.mp3",
+        "start_sec": 0.0,
+        "end_sec": 84.0,
+        "vol_db": -18
+      }
+    ],
+    "mute_windows": [
+      {
+        "start_sec": 54.287,
+        "end_sec": 54.837,
+        "purpose": "S07 高潮开口前 BGM 骤停蓄力"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "section": "00 片头钩子",
+      "role": "hook",
+      "logic_link": "hook",
+      "emphasis_level": "key_point",
+      "energy": 9,
+      "title": "三个『不用』暴击开场",
+      "scene_file": "scenes/S01.html",
+      "transition_in": "zoom-punch",
+      "narration": "做视频最烦啥？扛设备、剪片、求配音，三件套一个不少。这个技能直接说：全砍掉，一条命令，代码直接出片。稳！",
+      "delivery": {
+        "emotion": "excited",
+        "speed_ratio": 1.06,
+        "pause_before_ms": 100,
+        "pause_after_ms": 400
+      },
+      "visual": {
+        "layout": "comic-hero",
+        "headline": "代码直接生成视频",
+        "highlight_words": [
+          "全砍掉",
+          "代码出片"
+        ],
+        "emphasis_visual": "逐字砸入大标题 + 表情包踩词弹出 + 镜头震动",
+        "visual_beats": [
+          "0.0s 三个『不用』逐条砸出",
+          "2.6s 警示胶带『0 台设备』贴入",
+          "4.6s 表情包弹出+震动"
+        ],
+        "meme_triggers": [
+          {
+            "asset_id": "meme_a",
+            "trigger_word": "代码出片",
+            "position": "bottom-right",
+            "duration_sec": 2.6
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "bubble",
+          "trigger_word": "剪片",
+          "volume_db": -12
+        },
+        {
+          "name": "chime",
+          "trigger_word": "代码出片",
+          "volume_db": -11
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "section": "00 微片头",
+      "role": "title_bumper",
+      "logic_link": "therefore",
+      "emphasis_level": "normal",
+      "energy": 7,
+      "title": "1.6s 杂志封面微片头",
+      "scene_file": "scenes/S02.html",
+      "transition_in": "paper-slide",
+      "narration": "",
+      "silent_duration_ms": 1600,
+      "visual": {
+        "layout": "magazine-cover-bumper",
+        "headline": "CODE VIDEO STUDIO",
+        "animation_lib": "gsap"
+      },
+      "sfx": [
+        {
+          "name": "swoosh",
+          "offset_sec": 0.0,
+          "volume_db": -14,
+          "pre_lap_ms": 150
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "section": "01 功能总览",
+      "role": "setup",
+      "logic_link": "therefore",
+      "emphasis_level": "normal",
+      "energy": 7,
+      "title": "八阶段制片流程一图看懂",
+      "scene_file": "scenes/S03.html",
+      "transition_in": "wipe-left",
+      "narration": "先交个底：它把做视频拆成八个专业阶段，从趋势调研和编剧，到素材配音动画混音，最后质检交付，每一环都有自动把关。",
+      "delivery": {
+        "emotion": "neutral",
+        "speed_ratio": 1.0,
+        "pause_before_ms": 140,
+        "pause_after_ms": 260
+      },
+      "visual": {
+        "layout": "pipeline-board",
+        "headline": "八阶段制片引擎",
+        "highlight_words": [
+          "八个专业阶段",
+          "自动把关"
+        ],
+        "visual_beats": [
+          "0.4s 流水线轨道铺开",
+          "1.2s 起 8 个阶段卡逐个翻牌点亮",
+          "8.5s 全线贯通自动把关绿章"
+        ]
+      },
+      "sfx": [
+        {
+          "name": "swoosh",
+          "offset_sec": 0.0,
+          "volume_db": -15,
+          "pre_lap_ms": 150
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "section": "02 真人级配音",
+      "role": "act",
+      "logic_link": "escalate",
+      "emphasis_level": "key_point",
+      "energy": 8,
+      "title": "真人级配音 + 词级字幕",
+      "scene_file": "scenes/S04.html",
+      "transition_in": "wipe-up",
+      "narration": "配音是真人级的——比如你现在听的这句，就是语音大模型配的；语气、语速、停顿都能调，字幕还逐词对齐到毫秒。",
+      "delivery": {
+        "emotion": "happy",
+        "speed_ratio": 1.02,
+        "pause_before_ms": 130,
+        "pause_after_ms": 300
+      },
+      "visual": {
+        "layout": "waveform-lab",
+        "headline": "真人级语音大模型",
+        "highlight_words": [
+          "真人级",
+          "毫秒"
+        ],
+        "emphasis_visual": "实时波形律动 + 『你正在听的就是AI配音』徽章 + 词级卡拉OK特写",
+        "visual_beats": [
+          "0.5s 波形随语音律动",
+          "3.2s 音色/情绪参数滑杆演示",
+          "6.8s 逐词高亮字幕特写"
+        ]
+      },
+      "sfx": [
+        {
+          "name": "chime",
+          "trigger_word": "毫秒",
+          "volume_db": -12
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "section": "03 素材融合",
+      "role": "act",
+      "logic_link": "escalate",
+      "emphasis_level": "key_point",
+      "energy": 8,
+      "title": "你的素材扔进文件夹就能融进片子",
+      "scene_file": "scenes/S05.html",
+      "transition_in": "paper-slide",
+      "narration": "素材更省心：照片、带声视频、录音，丢进文件夹就自动归类融合；表情包专门踩在关键词那一帧弹出，误差不超过半帧。",
+      "delivery": {
+        "emotion": "excited",
+        "speed_ratio": 1.04,
+        "pause_before_ms": 130,
+        "pause_after_ms": 320
+      },
+      "visual": {
+        "layout": "material-fusion-board",
+        "headline": "素材自动融合",
+        "highlight_words": [
+          "丢进文件夹",
+          "半帧"
+        ],
+        "emphasis_visual": "真实照片拍立得+表情包视频精准踩词弹出",
+        "asset_ids": [
+          "photo_desk",
+          "meme_a",
+          "meme_b"
+        ],
+        "meme_triggers": [
+          {
+            "asset_id": "meme_b",
+            "trigger_word": "半帧",
+            "position": "bottom-right",
+            "duration_sec": 2.6
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "bubble",
+          "trigger_word": "丢进文件夹",
+          "volume_db": -12
+        },
+        {
+          "name": "chime",
+          "trigger_word": "半帧",
+          "volume_db": -12
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "section": "04 风格与动画",
+      "role": "act",
+      "logic_link": "escalate",
+      "emphasis_level": "normal",
+      "energy": 8,
+      "title": "十种风格混搭 × 三大动画引擎",
+      "scene_file": "scenes/S06.html",
+      "transition_in": "skew-whip",
+      "narration": "风格能混搭出花样：杂志、手账、数据新闻随便切；手绘沸腾线、物理碰撞、逐字砸入这三样，是我最爱的提质神器。",
+      "delivery": {
+        "emotion": "excited",
+        "speed_ratio": 1.04,
+        "pause_before_ms": 130,
+        "pause_after_ms": 300
+      },
+      "visual": {
+        "layout": "style-lab-triptych",
+        "headline": "风格随便混，动画全安排",
+        "highlight_words": [
+          "混搭出花样",
+          "提质神器"
+        ],
+        "animation_libs": [
+          "rough",
+          "matter",
+          "gsap"
+        ],
+        "visual_beats": [
+          "0.4s 三联屏各自入场（三风格同框）",
+          "2.8s 左屏 Rough 手绘沸腾框",
+          "5.4s 中屏 Matter 表情包物理掉落",
+          "8.0s 右屏 逐字砸入+数字滚动"
+        ]
+      },
+      "sfx": [
+        {
+          "name": "swoosh",
+          "offset_sec": 0.0,
+          "volume_db": -15,
+          "pre_lap_ms": 150
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "section": "05 效率高潮",
+      "role": "climax",
+      "logic_link": "therefore",
+      "emphasis_level": "climax",
+      "energy": 10,
+      "title": "全片高潮：十分钟出 1080p 成片",
+      "scene_file": "scenes/S07.html",
+      "transition_in": "flash-cut",
+      "narration": "最狠的是效率——素材齐了之后，十分钟出一条1080p成片，四维质检还替我把关。放以前想都不敢想，稳！",
+      "delivery": {
+        "emotion": "surprised",
+        "speed_ratio": 1.03,
+        "pause_before_ms": 420,
+        "pause_after_ms": 420
+      },
+      "visual": {
+        "layout": "climax-widescreen",
+        "headline": "十分钟，1080P 成片",
+        "highlight_words": [
+          "最狠的是效率",
+          "十分钟",
+          "想都不敢想"
+        ],
+        "emphasis_visual": "BGM 骤停蓄力 0.55s + 宽银幕黑边展开 + 确定性彩纸爆发 + 四维质检绿灯",
+        "visual_beats": [
+          "0.0s 骤停蓄力+倒计时牌翻到 10:00",
+          "2.6s 宽银幕黑边展开+大字宣言",
+          "6.4s 四维质检四盏绿灯逐个亮起+彩纸爆发"
+        ]
+      },
+      "sfx": [
+        {
+          "name": "chime",
+          "trigger_word": "1080p成片",
+          "volume_db": -11
+        },
+        {
+          "name": "bubble",
+          "trigger_word": "想都不敢想",
+          "volume_db": -11
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "section": "06 片尾回扣",
+      "role": "outro",
+      "logic_link": "callback",
+      "emphasis_level": "punchline",
+      "energy": 8,
+      "title": "用法一句话 + 经典回扣收尾",
+      "scene_file": "scenes/S08.html",
+      "transition_in": "film-dissolve",
+      "narration": "用法就一句：说清题材和感觉，剩下的交给他。记住这句话——以后做视频，在我代码里，是好的，稳！",
+      "delivery": {
+        "emotion": "happy",
+        "speed_ratio": 0.98,
+        "pause_before_ms": 180,
+        "pause_after_ms": 800
+      },
+      "visual": {
+        "layout": "usage-outro",
+        "headline": "在我代码里，是好的",
+        "highlight_words": [
+          "一句话",
+          "在我代码里"
+        ],
+        "emphasis_visual": "三步用法卡逐张翻入 + 回扣金句绿光盖章 + 2s 片尾卡淡出",
+        "visual_beats": [
+          "0.5s 三步用法卡逐张翻入",
+          "5.2s 绿色印章『在我代码里是好的✓』砸下"
+        ]
+      },
+      "sfx": [
+        {
+          "name": "bubble",
+          "trigger_word": "是好的",
+          "volume_db": -12
+        }
+      ]
+    }
+  ]
+}

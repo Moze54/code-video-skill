@@ -1,0 +1,25 @@
+{
+  "project": "coffee-debt-myth",
+  "title": "你以为喝咖啡是在充电？其实是在借高利贷",
+  "thesis": "咖啡因并不提供能量，它只是用物理占位的方式堵住了大脑的疲劳报警器，一旦代谢完毕，积攒的腺苷会加倍反噬。",
+  "target_audience": "每天靠冰美式续命的上班族与程序员",
+  "style": {
+    "primary": "editorial-essay",
+    "secondary": "meme-comedy",
+    "mix_ratio": "70/30"
+  },
+  "visual_theme": "newspaper-editorial",
+  "video_config": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "crf": 16,
+    "target_duration_sec": 75
+  },
+  "voice_config": {
+    "provider": "auto",
+    "voice_id": "",
+    "tone": "像懂科学又爱吐槽的朋友聊天，节奏明快，反转前留气口"
+  },
+  "engine": "html_playwright"
+}

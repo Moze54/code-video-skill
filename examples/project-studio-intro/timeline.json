@@ -1,0 +1,381 @@
+{
+  "project": "studio-intro",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "total_frames": 2256,
+  "total_duration_sec": 75.2,
+  "bgm_plan": [
+    {
+      "file": "assets/bgm_main.mp3",
+      "start_sec": 0.0,
+      "end_sec": 84.0,
+      "vol_db": -18
+    }
+  ],
+  "mute_windows": [
+    {
+      "start_sec": 54.287,
+      "end_sec": 54.837,
+      "purpose": "S07 高潮开口前 BGM 骤停蓄力"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "title": "三个『不用』暴击开场",
+      "scene_file": "scenes/S01.html",
+      "start_frame": 0,
+      "end_frame": 310,
+      "duration_frames": 310,
+      "start_sec": 0.0,
+      "end_sec": 10.3333,
+      "duration_sec": 10.3333,
+      "voice_start_sec": 0.1,
+      "voice_end_sec": 9.922,
+      "wav_path": null,
+      "emotion": "excited",
+      "visual": {
+        "layout": "comic-hero",
+        "headline": "代码直接生成视频",
+        "highlight_words": [
+          "全砍掉",
+          "代码出片"
+        ],
+        "emphasis_visual": "逐字砸入大标题 + 表情包踩词弹出 + 镜头震动",
+        "visual_beats": [
+          "0.0s 三个『不用』逐条砸出",
+          "2.6s 警示胶带『0 台设备』贴入",
+          "4.6s 表情包弹出+震动"
+        ],
+        "meme_triggers": [
+          {
+            "asset_id": "meme_a",
+            "trigger_word": "代码出片",
+            "position": "bottom-right",
+            "duration_sec": 2.6
+          }
+        ]
+      },
+      "resolved_memes": [
+        {
+          "asset_id": "meme_a",
+          "trigger_word": "代码出片",
+          "position": "bottom-right",
+          "duration_sec": 2.6,
+          "global_start_sec": 4.029,
+          "local_start_sec": 4.029
+        }
+      ],
+      "resolved_sfx": [
+        {
+          "name": "bubble",
+          "time_sec": 2.181,
+          "volume_db": -12.0
+        },
+        {
+          "name": "chime",
+          "time_sec": 4.029,
+          "volume_db": -11.0
+        }
+      ],
+      "resolved_materials": [],
+      "resolved_audio_clips": []
+    },
+    {
+      "id": "S02",
+      "title": "1.6s 杂志封面微片头",
+      "scene_file": "scenes/S02.html",
+      "start_frame": 310,
+      "end_frame": 358,
+      "duration_frames": 48,
+      "start_sec": 10.3333,
+      "end_sec": 11.9333,
+      "duration_sec": 1.6,
+      "voice_start_sec": 10.4333,
+      "voice_end_sec": 10.4333,
+      "wav_path": null,
+      "emotion": "neutral",
+      "visual": {
+        "layout": "magazine-cover-bumper",
+        "headline": "CODE VIDEO STUDIO",
+        "animation_lib": "gsap"
+      },
+      "resolved_memes": [],
+      "resolved_sfx": [
+        {
+          "name": "swoosh",
+          "time_sec": 10.183,
+          "volume_db": -14.0
+        }
+      ],
+      "resolved_materials": [],
+      "resolved_audio_clips": []
+    },
+    {
+      "id": "S03",
+      "title": "八阶段制片流程一图看懂",
+      "scene_file": "scenes/S03.html",
+      "start_frame": 358,
+      "end_frame": 684,
+      "duration_frames": 326,
+      "start_sec": 11.9333,
+      "end_sec": 22.8,
+      "duration_sec": 10.8667,
+      "voice_start_sec": 12.0733,
+      "voice_end_sec": 22.5484,
+      "wav_path": null,
+      "emotion": "neutral",
+      "visual": {
+        "layout": "pipeline-board",
+        "headline": "八阶段制片引擎",
+        "highlight_words": [
+          "八个专业阶段",
+          "自动把关"
+        ],
+        "visual_beats": [
+          "0.4s 流水线轨道铺开",
+          "1.2s 起 8 个阶段卡逐个翻牌点亮",
+          "8.5s 全线贯通自动把关绿章"
+        ]
+      },
+      "resolved_memes": [],
+      "resolved_sfx": [
+        {
+          "name": "swoosh",
+          "time_sec": 11.783,
+          "volume_db": -15.0
+        }
+      ],
+      "resolved_materials": [],
+      "resolved_audio_clips": []
+    },
+    {
+      "id": "S04",
+      "title": "真人级配音 + 词级字幕",
+      "scene_file": "scenes/S04.html",
+      "start_frame": 684,
+      "end_frame": 976,
+      "duration_frames": 292,
+      "start_sec": 22.8,
+      "end_sec": 32.5333,
+      "duration_sec": 9.7333,
+      "voice_start_sec": 22.93,
+      "voice_end_sec": 32.2296,
+      "wav_path": null,
+      "emotion": "happy",
+      "visual": {
+        "layout": "waveform-lab",
+        "headline": "真人级语音大模型",
+        "highlight_words": [
+          "真人级",
+          "毫秒"
+        ],
+        "emphasis_visual": "实时波形律动 + 『你正在听的就是AI配音』徽章 + 词级卡拉OK特写",
+        "visual_beats": [
+          "0.5s 波形随语音律动",
+          "3.2s 音色/情绪参数滑杆演示",
+          "6.8s 逐词高亮字幕特写"
+        ]
+      },
+      "resolved_memes": [],
+      "resolved_sfx": [
+        {
+          "name": "chime",
+          "time_sec": 31.535,
+          "volume_db": -12.0
+        }
+      ],
+      "resolved_materials": [],
+      "resolved_audio_clips": []
+    },
+    {
+      "id": "S05",
+      "title": "你的素材扔进文件夹就能融进片子",
+      "scene_file": "scenes/S05.html",
+      "start_frame": 976,
+      "end_frame": 1320,
+      "duration_frames": 344,
+      "start_sec": 32.5333,
+      "end_sec": 44.0,
+      "duration_sec": 11.4667,
+      "voice_start_sec": 32.6633,
+      "voice_end_sec": 43.687,
+      "wav_path": null,
+      "emotion": "excited",
+      "visual": {
+        "layout": "material-fusion-board",
+        "headline": "素材自动融合",
+        "highlight_words": [
+          "丢进文件夹",
+          "半帧"
+        ],
+        "emphasis_visual": "真实照片拍立得+表情包视频精准踩词弹出",
+        "asset_ids": [
+          "photo_desk",
+          "meme_a",
+          "meme_b"
+        ],
+        "meme_triggers": [
+          {
+            "asset_id": "meme_b",
+            "trigger_word": "半帧",
+            "position": "bottom-right",
+            "duration_sec": 2.6
+          }
+        ]
+      },
+      "resolved_memes": [
+        {
+          "asset_id": "meme_b",
+          "trigger_word": "半帧",
+          "position": "bottom-right",
+          "duration_sec": 2.6,
+          "global_start_sec": 42.9,
+          "local_start_sec": 10.367
+        }
+      ],
+      "resolved_sfx": [
+        {
+          "name": "bubble",
+          "time_sec": 36.3,
+          "volume_db": -12.0
+        },
+        {
+          "name": "chime",
+          "time_sec": 42.9,
+          "volume_db": -12.0
+        }
+      ],
+      "resolved_materials": [],
+      "resolved_audio_clips": []
+    },
+    {
+      "id": "S06",
+      "title": "十种风格混搭 × 三大动画引擎",
+      "scene_file": "scenes/S06.html",
+      "start_frame": 1320,
+      "end_frame": 1619,
+      "duration_frames": 299,
+      "start_sec": 44.0,
+      "end_sec": 53.9667,
+      "duration_sec": 9.9667,
+      "voice_start_sec": 44.13,
+      "voice_end_sec": 53.6647,
+      "wav_path": null,
+      "emotion": "excited",
+      "visual": {
+        "layout": "style-lab-triptych",
+        "headline": "风格随便混，动画全安排",
+        "highlight_words": [
+          "混搭出花样",
+          "提质神器"
+        ],
+        "animation_libs": [
+          "rough",
+          "matter",
+          "gsap"
+        ],
+        "visual_beats": [
+          "0.4s 三联屏各自入场（三风格同框）",
+          "2.8s 左屏 Rough 手绘沸腾框",
+          "5.4s 中屏 Matter 表情包物理掉落",
+          "8.0s 右屏 逐字砸入+数字滚动"
+        ]
+      },
+      "resolved_memes": [],
+      "resolved_sfx": [
+        {
+          "name": "swoosh",
+          "time_sec": 43.85,
+          "volume_db": -15.0
+        }
+      ],
+      "resolved_materials": [],
+      "resolved_audio_clips": []
+    },
+    {
+      "id": "S07",
+      "title": "全片高潮：十分钟出 1080p 成片",
+      "scene_file": "scenes/S07.html",
+      "start_frame": 1619,
+      "end_frame": 1927,
+      "duration_frames": 308,
+      "start_sec": 53.9667,
+      "end_sec": 64.2333,
+      "duration_sec": 10.2667,
+      "voice_start_sec": 54.3867,
+      "voice_end_sec": 63.8169,
+      "wav_path": null,
+      "emotion": "surprised",
+      "visual": {
+        "layout": "climax-widescreen",
+        "headline": "十分钟，1080P 成片",
+        "highlight_words": [
+          "最狠的是效率",
+          "十分钟",
+          "想都不敢想"
+        ],
+        "emphasis_visual": "BGM 骤停蓄力 0.55s + 宽银幕黑边展开 + 确定性彩纸爆发 + 四维质检绿灯",
+        "visual_beats": [
+          "0.0s 骤停蓄力+倒计时牌翻到 10:00",
+          "2.6s 宽银幕黑边展开+大字宣言",
+          "6.4s 四维质检四盏绿灯逐个亮起+彩纸爆发"
+        ]
+      },
+      "resolved_memes": [],
+      "resolved_sfx": [
+        {
+          "name": "chime",
+          "time_sec": 58.346,
+          "volume_db": -11.0
+        },
+        {
+          "name": "bubble",
+          "time_sec": 62.021,
+          "volume_db": -11.0
+        }
+      ],
+      "resolved_materials": [],
+      "resolved_audio_clips": []
+    },
+    {
+      "id": "S08",
+      "title": "用法一句话 + 经典回扣收尾",
+      "scene_file": "scenes/S08.html",
+      "start_frame": 1927,
+      "end_frame": 2256,
+      "duration_frames": 329,
+      "start_sec": 64.2333,
+      "end_sec": 75.2,
+      "duration_sec": 10.9667,
+      "voice_start_sec": 64.4133,
+      "voice_end_sec": 74.3921,
+      "wav_path": null,
+      "emotion": "happy",
+      "visual": {
+        "layout": "usage-outro",
+        "headline": "在我代码里，是好的",
+        "highlight_words": [
+          "一句话",
+          "在我代码里"
+        ],
+        "emphasis_visual": "三步用法卡逐张翻入 + 回扣金句绿光盖章 + 2s 片尾卡淡出",
+        "visual_beats": [
+          "0.5s 三步用法卡逐张翻入",
+          "5.2s 绿色印章『在我代码里是好的✓』砸下"
+        ]
+      },
+      "resolved_memes": [],
+      "resolved_sfx": [
+        {
+          "name": "bubble",
+          "time_sec": 72.878,
+          "volume_db": -12.0
+        }
+      ],
+      "resolved_materials": [],
+      "resolved_audio_clips": []
+    }
+  ]
+}

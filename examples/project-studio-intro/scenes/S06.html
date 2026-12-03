@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1920px; height: 1080px; overflow: hidden; }
+    #wrap { position: relative; width: 1920px; height: 1080px; background: #141311; color: #EFEAE0;
+      font-family: "Noto Sans SC", sans-serif; }
+    h1 { position: absolute; left: 110px; top: 88px; font-size: 64px; font-weight: 900; }
+    h1 .g { color: #C89B54; }
+    .meta { position: absolute; right: 110px; top: 108px; font-family: Consolas, monospace; color: #A39C90; font-size: 22px; }
+    .panel { position: absolute; top: 240px; width: 540px; height: 620px; border: 2px solid #33302B; background: #1F1D1A; overflow: hidden; opacity: 0; }
+    #p1 { left: 110px; }
+    #p2 { left: 690px; }
+    #p3 { left: 1270px; }
+    .panel canvas { position: absolute; inset: 0; }
+    .panel .cap {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 20px;
+      background: rgba(20,19,17,0.85); font-size: 26px; font-weight: 800; color: #EFEAE0;
+    }
+    .panel .cap b { color: #C89B54; }
+    #p3 .big { font-size: 66px; font-weight: 900; text-align: center; margin-top: 120px; letter-spacing: 0.02em; }
+    #p3 .num { font-size: 120px; font-weight: 900; color: #C89B54; text-align: center; margin-top: 30px; font-variant-numeric: tabular-nums; }
+    #subtitle-layer { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; z-index: 60; }
+    #subtitle-pill { display: none; background: rgba(20,19,17,0.92); color: #FAF7F0; padding: 13px 34px; border-radius: 8px; font-size: 42px; font-weight: 800; border: 1px solid #33302B; }
+  </style>
+</head>
+<body>
+  <div id="wrap">
+    <h1>十种风格混搭 <span class="g">· 三大动画引擎</span></h1>
+    <div class="meta">GSAP · ROUGH.JS · MATTER.JS</div>
+    <div id="p1" class="panel"><canvas id="c1" width="540" height="620"></canvas><div class="cap"><b>Rough.js</b> 手绘沸腾线 · 手账/白板风</div></div>
+    <div id="p2" class="panel"><canvas id="c2" width="540" height="620"></canvas><div class="cap"><b>Matter.js</b> 真物理碰撞 · 表情包掉落</div></div>
+    <div id="p3" class="panel">
+      <div class="big">风格混搭</div>
+      <div id="num" class="num">0</div>
+      <div class="cap"><b>GSAP</b> 逐字砸入 · 数字滚动 · 极简发布风</div>
+    </div>
+    <div id="subtitle-layer"><div id="subtitle-pill"></div></div>
+  </div>
+  <script src="./vendor/rough.js"></script>
+  <script src="./vendor/matter.min.js"></script>
+  <script src="./stage_runtime.js"></script>
+  <script>window.CVS_SUB_KEYWORDS = ["十种风格", "全都安排"]; window.CVS_SUB_HL = "#C89B54";</script>
+  <script src="./captions.js"></script>
+  <script>
+    window.VIDEO_FPS = 30;
+    window.DURATION = CVS.getQueryNumber('dur', 9.23);
+    const wrap = document.getElementById('wrap');
+
+    // Matter.js 确定性预仿真（中屏）
+    const engine = Matter.Engine.create();
+    const labels = ['梗', '包', '梗', '包', '梗'];
+    const bodies = labels.map((_, i) =>
+      Matter.Bodies.rectangle(140 + i * 62, -60 - i * 70, 56, 56, { restitution: 0.6, angle: (i - 2) * 0.3 }));
+    const floor = Matter.Bodies.rectangle(270, 560, 540, 60, { isStatic: true });
+    Matter.Composite.add(engine.world, [...bodies, floor]);
+    const snaps = [];
+    for (let f = 0; f < 300; f++) {
+      Matter.Engine.update(engine, 1000 / 30);
+      snaps.push(bodies.map((b) => ({ x: b.position.x, y: b.position.y, a: b.angle })));
+    }
+
+    const ctx1 = document.getElementById('c1').getContext('2d');
+    const rc = rough.canvas(document.getElementById('c1'));
+    const ctx2 = document.getElementById('c2').getContext('2d');
+
+    window.renderFrame = async function (t) {
+      CVS.transition(wrap, 'skew-whip', CVS.progress(t, 0, 0.3));
+      document.body.style.opacity = (1 - CVS.ease.inCubic(CVS.progress(t, window.DURATION - 0.38, 0.38))).toFixed(3);
+            [['p1', 0.35], ['p2', 1.05], ['p3', 1.75]].forEach(([id, s]) => {
+        const el = document.getElementById(id);
+        const p = CVS.spring(t - s, { stiffness: 170, damping: 18 });
+        el.style.opacity = CVS.clamp(p * 1.6, 0, 1).toFixed(3);
+        el.style.transform = `translateY(${((1 - p) * 70).toFixed(1)}px)`;
+      });
+
+      // 左屏：Rough.js 手绘 6fps 沸腾
+      ctx1.clearRect(0, 0, 540, 620);
+      const boil = CVS.fx.boilingJitter(Math.floor(t * 30), 30, 6);
+      const pBox = CVS.ease.outExpo(CVS.progress(t, 1.6, 0.7));
+      rc.rectangle(50, 120, 440 * pBox, 200, { roughness: 1.9, strokeWidth: 4, stroke: '#EFEAE0', fill: '#C89B54', fillStyle: 'hachure', seed: boil.seed });
+      ctx1.fillStyle = '#EFEAE0';
+      ctx1.font = '900 34px "Noto Sans SC", sans-serif';
+      ctx1.fillText('杂志 / 手账 / 白板 …', 78, 235);
+      rc.circle(140, 460, 130 + boil.x * 4, { roughness: 2.1, strokeWidth: 4, stroke: '#C89B54', seed: boil.seed + 3 });
+      rc.circle(400, 470, 90 + boil.y * 4, { roughness: 2.1, strokeWidth: 4, stroke: '#EFEAE0', seed: boil.seed + 7 });
+
+      // 中屏：物理掉落
+      ctx2.clearRect(0, 0, 540, 620);
+      const pDrop = CVS.progress(t, 2.4, 0.1);
+      if (pDrop > 0) {
+        const sn = snaps[Math.min(snaps.length - 1, Math.floor((t - 2.4) * 30))];
+        sn.forEach((p, i) => {
+          ctx2.save();
+          ctx2.translate(p.x, p.y);
+          ctx2.rotate(p.a);
+          ctx2.fillStyle = ['#E63946', '#C89B54', '#2A9D8F', '#EFEAE0', '#D62828'][i % 5];
+          ctx2.fillRect(-28, -28, 56, 56);
+          ctx2.strokeStyle = '#141311';
+          ctx2.lineWidth = 4;
+          ctx2.strokeRect(-28, -28, 56, 56);
+          ctx2.restore();
+        });
+      }
+
+      // 右屏：数字滚动 + 逐字
+      CVS.fx.countUp(document.getElementById('num'), 0, 10, CVS.progress(t, 2.6, 1.0), { suffix: ' 种' });
+      CVS.fx.splitReveal(document.querySelector('#p3 .big'), t, 2.2, { stagger: 0.06, dy: 40 });
+
+      if (window.CVSSubs) CVSSubs.update(t);
+    };
+    document.fonts.ready.then(async () => { await window.renderFrame(0, 0); window.__ready = true; })
+      .catch((e) => { window.__bootError = String(e); });
+  </script>
+</body>
+</html>
